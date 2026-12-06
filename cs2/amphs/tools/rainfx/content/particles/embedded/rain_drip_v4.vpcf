@@ -1,0 +1,220 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 400
+    m_Emitters = [ {
+        _class = "C_OP_ContinuousEmitter"
+        m_flEmitRate = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_bInitFromKilledParentParticles = true
+        m_nEventType = "PARTICLE_EVENT_TYPE_MASK_KILLED_ON_COLLISION"
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_InitFromParentKilled"
+        m_nAttributeToCopy = 0
+        m_nEventType = "PARTICLE_EVENT_TYPE_MASK_KILLED_ON_COLLISION"
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.38
+            m_flRandomMax = 0.54
+        }
+        m_nOutputField = 1
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 4
+            m_nVectorComponent = 1
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 20.0
+            m_flInput1 = 100.0
+            m_flOutput0 = 3.3
+            m_flOutput1 = 8.8
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        m_nOutputField = 3
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.0
+            m_flRandomMax = 30.0
+        }
+        m_nOutputField = 4
+    }, {
+        _class = "C_INIT_RandomYawFlip"
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.0
+            m_flRandomMax = 20.0
+        }
+        m_nOutputField = 12
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.5
+            m_flRandomMax = 1.0
+        }
+        m_nOutputField = 7
+    }, {
+        _class = "C_INIT_InitFromParentKilled"
+        m_nAttributeToCopy = 6
+        m_nEventType = "PARTICLE_EVENT_TYPE_MASK_KILLED_ON_COLLISION"
+    }, {
+        _class = "C_INIT_DistanceToCPInit"
+        m_nFieldOutput = 7
+        m_nStartCP = 6
+        m_flInputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 9976.0
+        }
+        m_flInputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 9992.0
+        }
+        m_flOutputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOutputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+        m_bActiveRange = false
+        m_vecDistanceScale = [ 0.0, 0.0, 1.0 ]
+    }, {
+        _class = "C_INIT_DistanceToCPInit"
+        m_nFieldOutput = 3
+        m_nStartCP = 6
+        m_flInputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 9976.0
+        }
+        m_flInputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 9992.0
+        }
+        m_flOutputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOutputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+        m_bActiveRange = false
+        m_vecDistanceScale = [ 0.0, 0.0, 1.0 ]
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_Decay"
+    }, {
+        _class = "C_OP_InterpolateRadius"
+        m_flStartScale = 0.0
+        m_flEndScale = 4.0
+    }, {
+        _class = "C_OP_FadeOut"
+        m_flFadeBias = 0.65
+        m_flFadeOutTimeMin = 0.18
+        m_flFadeOutTimeMax = 0.38
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/water_explosion_splash_01/water_explosion_splash_01_only_surface/water_explosion_splash_01_only_surface.vtex"
+        } ]
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 5
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 0.0
+            m_flInput1 = 1.0
+            m_flOutput0 = 0.0
+            m_flOutput1 = 0.94
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        VisibilityInputs = {
+            m_nCPin = 0
+            m_flInputMin = 1.0
+            m_flDistanceInputMin = 750.0
+            m_flDistanceInputMax = 1250.0
+            m_flAlphaScaleMin = 1.0
+            m_flAlphaScaleMax = 0.0
+        }
+        m_nFogType = "PARTICLE_FOG_ENABLED"
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flCenterYOffset = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flAnimationRate = 1.0
+        m_nAnimationType = "ANIMATION_TYPE_FIT_LIFETIME"
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.25
+        }
+    }, {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/water_explosion_splash_01/water_explosion_splash_01_only_surface/water_explosion_splash_01_only_surface.vtex"
+        } ]
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 8
+            m_nVectorComponent = 1
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 0.0
+            m_flInput1 = 255.0
+            m_flOutput0 = 0.0
+            m_flOutput1 = 0.22
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        VisibilityInputs = {
+            m_nCPin = 0
+            m_flInputMin = 1.0
+            m_flDistanceInputMin = 750.0
+            m_flDistanceInputMax = 1250.0
+            m_flAlphaScaleMin = 1.0
+            m_flAlphaScaleMax = 0.0
+        }
+        m_nFogType = "PARTICLE_FOG_ENABLED"
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_nColorBlendType = "PARTICLE_COLOR_BLEND_REPLACE"
+        m_vecColorScale = {
+            m_nType = "PVEC_TYPE_CP_VALUE"
+            m_nControlPoint = 7
+            m_vCPValueScale = [ 0.00392156862745098, 0.00392156862745098, 0.00392156862745098 ]
+        }
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 8
+            m_nVectorComponent = 1
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 0.0
+            m_flInput1 = 255.0
+            m_flOutput0 = 0.0
+            m_flOutput1 = 3.0
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        m_flCenterYOffset = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flAnimationRate = 1.0
+        m_nAnimationType = "ANIMATION_TYPE_FIT_LIFETIME"
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.25
+        }
+    } ]
+}

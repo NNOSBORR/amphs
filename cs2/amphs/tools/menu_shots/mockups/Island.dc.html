@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Island concept</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 760px; overflow: hidden; background: #8FA3B8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF">
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: #8B8577"></div>
+  <div aria-hidden="true" style="position: absolute; left: 60px; bottom: 300px; width: 240px; height: 260px; background: #5E6E84"></div>
+  <div aria-hidden="true" style="position: absolute; left: 330px; bottom: 300px; width: 160px; height: 180px; background: #6C7C92"></div>
+  <div aria-hidden="true" style="position: absolute; right: 80px; bottom: 300px; width: 220px; height: 330px; background: #586880"></div>
+  <div aria-hidden="true" style="position: absolute; right: 330px; bottom: 300px; width: 140px; height: 200px; background: #6A7A90"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(8, 8, 12, 0.28)"></div>
+
+  <nav aria-label="Sections" style="position: absolute; left: 210px; top: 56px; width: 780px; height: 54px; display: flex; align-items: center; gap: 4px; padding: 0 8px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 27px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+    <div aria-hidden="true" style="width: 38px; height: 38px; flex: none; margin-right: 6px; display: flex; align-items: center; justify-content: center; background: #A7A2FA; border-radius: 50%">
+      <div style="width: 20px; height: 10px; box-sizing: border-box; border: 2px solid #14121F; border-radius: 5px; transform: rotate(-35deg); display: flex">
+        <div style="width: 50%; height: 100%; background: #14121F"></div>
+      </div>
+    </div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+      <sc-if value="{{ n.on }}" hint-placeholder-val="{{ false }}">
+        <button type="button" aria-current="page" style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border: 0; border-radius: 19px; background: #F4F4F8; color: #101016; font-size: 13.5px; font-weight: 700; cursor: pointer">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+          <span>{{ n.label }}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ n.off }}" hint-placeholder-val="{{ true }}">
+        <button type="button" aria-label="{{ n.label }}" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 19px; background: transparent; color: #D4D4DE; cursor: pointer">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+        </button>
+      </sc-if>
+    </sc-for>
+    <div style="flex: 1"></div>
+    <button type="button" aria-label="Search" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 19px; background: transparent; color: #D4D4DE; cursor: pointer">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14ZM20 20l-4-4"></path></svg>
+    </button>
+    <button type="button" style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 19px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">
+      <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #A7A2FA"></span>
+      <span>master</span>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B9B9C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
+    </button>
+  </nav>
+
+  <div style="position: absolute; left: 0; right: 0; top: 124px; display: flex; justify-content: center; gap: 10px">
+    <div style="display: flex; gap: 2px; padding: 3px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 19px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <button type="button" aria-pressed="true" style="height: 30px; padding: 0 16px; border: 0; border-radius: 15px; background: rgba(255, 255, 255, 0.18); color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">Aim</button>
+      <button type="button" aria-pressed="false" style="height: 30px; padding: 0 16px; border: 0; border-radius: 15px; background: transparent; color: #C6C6D2; font-size: 13px; font-weight: 600; cursor: pointer">Trigger</button>
+    </div>
+    <div style="display: flex; gap: 2px; padding: 3px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 19px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <sc-for list="{{ weapons }}" as="w" hint-placeholder-count="7">
+        <sc-if value="{{ w.on }}" hint-placeholder-val="{{ false }}">
+          <button type="button" aria-pressed="true" style="height: 30px; padding: 0 13px; border: 0; border-radius: 15px; background: rgba(255, 255, 255, 0.18); color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">{{ w.label }}</button>
+        </sc-if>
+        <sc-if value="{{ w.off }}" hint-placeholder-val="{{ true }}">
+          <button type="button" aria-pressed="false" style="height: 30px; padding: 0 13px; border: 0; border-radius: 15px; background: transparent; color: #C6C6D2; font-size: 13px; font-weight: 600; cursor: pointer">{{ w.label }}</button>
+        </sc-if>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 134px; top: 182px; width: 932px; display: flex; align-items: flex-start; gap: 16px">
+
+    <section aria-label="Aimbot" style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 14px; padding: 18px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Aimbot</h2>
+          <span style="padding: 2px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.12); font-size: 11.5px; font-weight: 600; color: #E4E2FF">mb5</span>
+        </div>
+        <span aria-hidden="true" style="width: 44px; height: 26px; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box; border-radius: 13px; background: #6E66E8"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="position: relative; height: 36px; overflow: hidden; border-radius: 12px; background: rgba(255, 255, 255, 0.08)">
+          <div aria-hidden="true" style="position: absolute; left: 17%; top: 0; right: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(233, 120, 140, 0.22) 0, rgba(233, 120, 140, 0.22) 5px, rgba(233, 120, 140, 0) 5px, rgba(233, 120, 140, 0) 10px)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 17%; background: #6E66E8"></div>
+          <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 13px; font-weight: 600">
+            <span>FOV</span>
+            <span style="display: flex; align-items: center; gap: 6px"><svg role="img" aria-label="Locked by Safe Mode" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F3B6C2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>5.0°</span>
+          </div>
+        </div>
+        <div style="position: relative; height: 36px; overflow: hidden; border-radius: 12px; background: rgba(255, 255, 255, 0.08)">
+          <div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: #6E66E8"></div>
+          <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 13px; font-weight: 600">
+            <span>Smooth</span>
+            <span>60%</span>
+          </div>
+        </div>
+        <div style="position: relative; height: 36px; overflow: hidden; border-radius: 12px; background: rgba(255, 255, 255, 0.08)">
+          <div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #6E66E8"></div>
+          <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 13px; font-weight: 600">
+            <span>Reaction Time</span>
+            <span>0 ms</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; color: #B9B9C6">Activation</span>
+        <div style="display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(255, 255, 255, 0.08)">
+          <button type="button" aria-pressed="true" style="flex: 1; height: 28px; padding: 0; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.18); color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer">Always</button>
+          <button type="button" aria-pressed="false" style="flex: 1; height: 28px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: #C6C6D2; font-size: 12.5px; font-weight: 600; cursor: pointer">Assisted</button>
+          <button type="button" aria-pressed="false" style="flex: 1; height: 28px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: #C6C6D2; font-size: 12.5px; font-weight: 600; cursor: pointer">On Attack</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+          <span style="font-size: 13.5px; font-weight: 500">Hitboxes</span>
+          <button type="button" style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 12.5px; font-weight: 600; cursor: pointer">Head<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#B9B9C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg></button>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+          <span style="font-size: 13.5px; font-weight: 500; color: #D4D4DE">Closest Hitbox</span>
+          <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; border-radius: 11px; background: rgba(255, 255, 255, 0.14)"><span style="width: 16px; height: 16px; border-radius: 50%; background: #C9C9D4"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Assist" style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 18px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+      <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Assist</h2>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ assist }}" as="a" hint-placeholder-count="7">
+          <sc-if value="{{ a.on }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+              <span style="font-size: 13.5px; font-weight: 600">{{ a.label }}</span>
+              <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box; border-radius: 11px; background: #6E66E8"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ a.off }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+              <span style="font-size: 13.5px; font-weight: 500; color: #D4D4DE">{{ a.label }}</span>
+              <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; border-radius: 11px; background: rgba(255, 255, 255, 0.14)"><span style="width: 16px; height: 16px; border-radius: 50%; background: #C9C9D4"></span></span>
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Rules" style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 18px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+      <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Rules</h2>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ rules }}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; justify-content: space-between; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+            <span style="font-size: 13.5px; font-weight: 500">{{ r.label }}</span>
+            <button type="button" style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 12.5px; font-weight: 600; cursor: pointer">{{ r.value }}<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#B9B9C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg></button>
+          </div>
+        </sc-for>
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+          <span style="font-size: 13.5px; font-weight: 500; color: #D4D4DE">Automatic Weapons</span>
+          <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; border-radius: 11px; background: rgba(255, 255, 255, 0.14)"><span style="width: 16px; height: 16px; border-radius: 50%; background: #C9C9D4"></span></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+        <span style="font-size: 12px; font-weight: 600; color: #B9B9C6">Visualize</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{ viz }}" as="v" hint-placeholder-count="4">
+            <sc-if value="{{ v.on }}" hint-placeholder-val="{{ false }}">
+              <button type="button" aria-pressed="true" style="height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: #6E66E8; color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer">{{ v.label }}</button>
+            </sc-if>
+            <sc-if value="{{ v.off }}" hint-placeholder-val="{{ true }}">
+              <button type="button" aria-pressed="false" style="height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.10); color: #D4D4DE; font-size: 12.5px; font-weight: 600; cursor: pointer">{{ v.label }}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(233, 120, 140, 0.14)">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F3B6C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>
+        <span style="font-size: 12.5px; font-weight: 600; color: #FBE3E8">Safe Mode caps FOV at 5.0°</span>
+      </div>
+    </section>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center">
+    <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; font-size: 12.5px; font-weight: 600; color: #D4D4DE; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <kbd style="font-family: inherit; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF">Ctrl F</kbd>
+      <span>Search any setting</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (list, active) => list.map((x, i) => Object.assign({}, x, { on: i === active, off: i !== active }));
+const nav = mk([
+{ label: 'Aim', d: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8' },
+{ label: 'Visuals', d: 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12ZM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5' },
+{ label: 'Inventory', d: 'M4 8l8-4l8 4v8l-8 4l-8-4V8ZM4 8l8 4l8-4M12 12v8' },
+{ label: 'Players', d: 'M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01' },
+{ label: 'Grenades', d: 'M12 9a6 6 0 1 0 0 12a6 6 0 0 0 0-12ZM10 9V6h4v3M14 6h3l1.5 2' },
+{ label: 'Movement', d: 'M13 3L5 13h6l-1 8l8-10h-6l1-8Z' },
+{ label: 'Misc', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+{ label: 'Lua', d: 'M9 7l-5 5l5 5M15 7l5 5l-5 5' },
+{ label: 'Configs', d: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z' }
+], 0);
+const weapons = mk(['All', 'Pistol', 'SMG', 'Rifle', 'Shotgun', 'Sniper', 'LMG'].map((label) => ({ label })), 0);
+const flag = (label, on) => ({ label, on: on, off: !on });
+const assist = [
+flag('Recoil Control', true),
+flag('Standalone RCS', false),
+flag('Autowall', false),
+flag('Backtrack', false),
+flag('Quick Stop', true),
+flag('Mouse Override', false),
+flag('Damage Override', false)
+];
+const rules = [
+{ label: 'Disablers', value: 'None' },
+{ label: 'Conditions', value: 'None' },
+{ label: 'Randomize', value: 'None' }
+];
+const viz = [flag('FOV', true), flag('Hitboxes', false), flag('Target', true), flag('Recoil', false)];
+return { nav, weapons, assist, rules, viz };
+}
+}
+</script>
+</body>
+</html>

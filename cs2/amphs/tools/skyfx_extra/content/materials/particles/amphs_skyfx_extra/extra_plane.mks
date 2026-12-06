@@ -1,0 +1,12 @@
+sequence 0
+loop
+frame extra_plane_s0_f00.png 0.1
+frame extra_plane_s0_f01.png 0.1
+frame extra_plane_s0_f02.png 0.1
+frame extra_plane_s0_f03.png 0.1
+frame extra_plane_s0_f04.png 0.1
+frame extra_plane_s0_f05.png 0.1
+frame extra_plane_s0_f06.png 0.1
+frame extra_plane_s0_f07.png 0.1
+frame extra_plane_s0_f08.png 0.1
+frame extra_plane_s0_f09.png 0.1

@@ -1,0 +1,11 @@
+Surface EvaluateSurface(float2 uv, float time)
+{
+    Surface s = DefaultSurface();
+    float phase = uv.x * round(Param(0)) * 6.28318 + sin(uv.y * 6.28318);
+    s.albedo = lerp(Primary.rgb, Secondary.rgb, 0.15) * 0.5;
+    s.normal = normalize(float3(cos(phase) * Param(1), sin(uv.y * 6.28318) * Param(1) * 0.3, 1));
+    s.roughness = 0.16;
+    s.metalness = 0.75;
+    s.thickness = saturate(Param(2) + sin(phase) * 0.15);
+    return s;
+}

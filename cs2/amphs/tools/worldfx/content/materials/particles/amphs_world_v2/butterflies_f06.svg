@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><g transform="translate(64 0) scale(0.5750 1) translate(-64 0)"><defs><linearGradient id="wing" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b7c4dd"/></linearGradient></defs>
+    <g fill="url(#wing)" stroke="#67748b" stroke-width="2" stroke-linejoin="round">
+    <path d="M61 62 C47 22 16 8 10 23 C2 44 13 66 38 68 C12 76 20 106 34 105 C47 105 55 84 61 70Z"/>
+    <path d="M67 62 C81 22 112 8 118 23 C126 44 115 66 90 68 C116 76 108 106 94 105 C81 105 73 84 67 70Z"/>
+    </g><g fill="none" stroke="#7d8ba4" stroke-width="1.5" stroke-opacity=".75">
+    <path d="M59 62 Q35 49 16 26 M57 64 Q30 61 13 48 M57 73 L31 96 M69 62 Q93 49 112 26 M71 64 Q98 61 115 48 M71 73 L97 96"/>
+    </g><g fill="#f5f8ff"><ellipse cx="25" cy="34" rx="4" ry="6"/><ellipse cx="103" cy="34" rx="4" ry="6"/>
+    <circle cx="33" cy="85" r="4"/><circle cx="95" cy="85" r="4"/></g>
+    </g><path d="M63 49 Q54 34 51 38 M65 49 Q74 34 77 38" fill="none" stroke="#c0cce1" stroke-width="2"/>
+    <ellipse cx="64" cy="66" rx="3.5" ry="23" fill="#dce5f4"/><circle cx="64" cy="45" r="4" fill="#edf3ff"/></svg>

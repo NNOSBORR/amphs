@@ -1,0 +1,11 @@
+sequence 0
+loop
+frame reaper_body_r0.png 0.360
+frame reaper_body_r1.png 0.300
+frame reaper_body_w0.png 0.100
+frame reaper_body_s0.png 0.040
+frame reaper_body_s1.png 0.040
+frame reaper_body_s2.png 0.050
+frame reaper_body_b0.png 0.300
+frame reaper_body_b1.png 0.700
+frame reaper_body_b2.png 0.81

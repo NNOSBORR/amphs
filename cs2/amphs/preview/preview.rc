@@ -1,0 +1,2 @@
+#include "resource.h"
+IDI_AMPHS_ICON ICON "amphs.ico"

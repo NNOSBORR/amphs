@@ -1,0 +1,10 @@
+{
+  "name": "amphestamine",
+  "version": "1.0.0",
+  "description": "Amphestamine — bot oficial do Discord do amphs.club",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js", "check": "node src/check.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "discord.js": "^14.21.0" }
+}

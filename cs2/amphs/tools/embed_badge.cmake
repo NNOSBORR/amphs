@@ -1,0 +1,6 @@
+if(NOT DEFINED NAME)
+    set(NAME amphs_badge)
+endif()
+file(READ "${INPUT}" bytes HEX)
+string(REGEX REPLACE "(..)" "0x\\1," bytes "${bytes}")
+file(WRITE "${OUTPUT}" "#pragma once\nnamespace ${NAME} { inline constexpr unsigned char texture[]{${bytes}}; }\n")

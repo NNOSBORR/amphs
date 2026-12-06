@@ -1,0 +1,8 @@
+sequence 0
+loop
+frame reaper_tendril_t0.png 0.220
+frame reaper_tendril_t1.png 0.180
+frame reaper_tendril_t2.png 0.160
+frame reaper_tendril_t3.png 0.140
+frame reaper_tendril_t4.png 0.200
+frame reaper_tendril_t5.png 0.5

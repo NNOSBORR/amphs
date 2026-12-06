@@ -1,0 +1,9 @@
+sequence 0
+loop
+frame petal_s0.png 1
+sequence 1
+frame petal_s1.png 1
+sequence 2
+frame petal_s2.png 1
+sequence 3
+frame petal_s3.png 1

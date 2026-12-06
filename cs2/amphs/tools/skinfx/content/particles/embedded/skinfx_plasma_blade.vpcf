@@ -1,0 +1,268 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 220
+    m_nViewModelEffect = "INHERITABLE_BOOL_TRUE"
+    m_Emitters = [ {
+        _class = "C_OP_ContinuousEmitter"
+        m_flEmitRate = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 3
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 2400.0
+        }
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_CreateFromCPs"
+        m_nIncrement = 1
+        m_nMinCP = 6
+        m_nMaxCP = 29
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.04
+            m_flRandomMax = 0.04
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.6
+            m_flRandomMax = 0.6
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 7
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 1.0
+            m_flRandomMax = 1.0
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 7
+        m_InputValue = {
+            m_nType = "PF_TYPE_PARTICLE_NOISE"
+            m_flNoiseOutputMin = 0.45
+            m_flNoiseOutputMax = 1.0
+            m_flNoiseScale = 0.45
+            m_vecNoiseOffsetRate = [ 22.0, 15.399999999999999, 28.6 ]
+            m_nNoiseOctaves = 1
+        }
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_PositionLock"
+        m_bLockRot = true
+        m_TransformInput = {
+            m_nType = "PT_TYPE_CONTROL_POINT"
+            m_nControlPoint = 0
+        }
+    }, {
+        _class = "C_OP_RemapCPtoVector"
+        m_nCPInput = 2
+        m_nFieldOutput = 6
+        m_vInputMax = [ 255.0, 255.0, 255.0 ]
+        m_vOutputMax = [ 1.0, 1.0, 1.0 ]
+    }, {
+        _class = "C_OP_Decay"
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderRopes"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/beam_taser.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_nMinTesselation = 3
+        m_nMaxTesselation = 6
+        m_flTextureVWorldSize = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 40.0
+        }
+        m_flTextureVScrollRate = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 4.0
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 4
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 0.7
+        }
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.9
+        }
+    }, {
+        _class = "C_OP_RenderRopes"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/beam_lightrays_01.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_nMinTesselation = 3
+        m_nMaxTesselation = 6
+        m_flTextureVWorldSize = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 3.0
+        }
+        m_flTextureVScrollRate = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = -14.0
+        }
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 3.5
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 4
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 0.9
+        }
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_COLLECTION_AGE"
+            m_nMapType = "PF_MAP_TYPE_CURVE"
+            m_nInputMode = "PF_INPUT_MODE_LOOPED"
+            m_flInput0 = 0.0
+            m_flInput1 = 0.55
+            m_flOutput0 = 0.0
+            m_flOutput1 = 0.55
+            m_Curve = {
+                m_spline = [ {
+                    x = 0.0
+                    y = 0.62
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                }, {
+                    x = 0.07
+                    y = 0.9
+                    m_flSlopeIncoming = -0.5384615384615381
+                    m_flSlopeOutgoing = -0.5384615384615381
+                }, {
+                    x = 0.13
+                    y = 0.55
+                    m_flSlopeIncoming = -0.571428571428572
+                    m_flSlopeOutgoing = -0.571428571428572
+                }, {
+                    x = 0.21
+                    y = 0.82
+                    m_flSlopeIncoming = 0.7647058823529412
+                    m_flSlopeOutgoing = 0.7647058823529412
+                }, {
+                    x = 0.3
+                    y = 0.68
+                    m_flSlopeIncoming = 1.058823529411765
+                    m_flSlopeOutgoing = 1.058823529411765
+                }, {
+                    x = 0.38
+                    y = 1.0
+                    m_flSlopeIncoming = -0.4705882352941181
+                    m_flSlopeOutgoing = -0.4705882352941181
+                }, {
+                    x = 0.47
+                    y = 0.6
+                    m_flSlopeIncoming = -2.2352941176470584
+                    m_flSlopeOutgoing = -2.2352941176470584
+                }, {
+                    x = 0.55
+                    y = 0.62
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                } ]
+                m_tangents = [ {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                } ]
+                m_vDomainMins = [ 0.0, 0.55 ]
+                m_vDomainMaxs = [ 0.55, 1.0 ]
+            }
+        }
+    }, {
+        _class = "C_OP_RenderRopes"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/beam_energy_01.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_nMinTesselation = 3
+        m_nMaxTesselation = 6
+        m_flTextureVWorldSize = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 30.0
+        }
+        m_flTextureVScrollRate = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 20.0
+        }
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.5
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 4
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 2.6
+        }
+        m_bOnlyRenderInEffectsBloomPass = true
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.35
+        }
+    } ]
+}

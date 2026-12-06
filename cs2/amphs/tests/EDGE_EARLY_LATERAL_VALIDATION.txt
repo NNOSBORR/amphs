@@ -1,0 +1,32 @@
+AMPHS — revisão de movimento — 2026-10-03
+
+Alterações
+- Edge Bug: horizonte inicial de 32 para 48 comandos; até 64 após amostras de baixa divergência. Orçamento de traces mantido.
+- A aproximação pode começar na subida se a simulação completa encontrar contato na descida. Sem rota válida, preserva os comandos.
+- Corrige também a velocidade ao longo da borda quando a projeção ultrapassa suas extremidades; preserva essa velocidade quando a projeção já cabe na borda.
+- Pixel Surf: a orientação da câmera deixou de excluir paredes alcançáveis na entrada assistida. Mantidos os testes de colisão, limite do atraso do pulo e rejeição de movimento deliberado para longe da parede.
+- Edge cede para uma entrada de Pixel/Texture já ativa durante a subida.
+- Texturebug: diagnóstico de contato com o hull, limitado a uma amostra por 32 comandos. Campos de contato inconsistentes permanecem desconhecidos. Não foi implementada uma nova entrada por contato da cabeça nem comprovado texturebug em jogo.
+
+Evidência
+- Novos testes executam os comandos produzidos por um integrador independente, sem copiar posições previstas para o estado observado.
+- Aproximação lateral: acerto após 42 comandos. Aproximação iniciada na subida: acerto após 35 comandos. Ambos os modos de entrada passam com câmera girando.
+- Os mesmos quatro casos falham contra o cabeçalho original do backup anterior às alterações.
+- Suíte completa de movimento passou; teste posterior da prioridade Edge/Pixel também passou.
+- Fixture de produção cobre previsão durante a subida, entrada de Pixel com câmera a 180 graus, contato de cabeça/pé/lateral e rejeição de ponto inválido.
+- O teste existente de dois edge bugs na mesma queda continua passando. Isso não comprova uma cadeia no servidor real.
+
+Limites
+- Física aproximada e scanner local: não há garantia de rota para qualquer borda ou mapa.
+- Aumento de antecedência e sucesso em jogo ainda precisam de teste no CS2.
+- Texturebug continua pendente. A implementação atual possui uma tentativa pelo chão; a pesquisa anterior do projeto questiona esse mecanismo. O novo registro [surf contact] ajuda a verificar a hipótese de contato na cabeça durante um hold aéreo.
+- Não foi iniciado ou injetado nenhum processo do jogo nesta revisão.
+
+Backup anterior: D:\BK AMPHS\amphs_2026-10-03_165300_180.zip
+Fonte: C:\Users\mahir\source\repos\ImGuiMenu-s\amphs.club\cs2\amphs
+Build: C:\Users\mahir\source\repos\ImGuiMenu-s\amphs.club\cs2\bin
+Referências: https://www.youtube.com/watch?v=3tTg01MMamk ; https://www.youtube.com/watch?v=jJSDVzwOl7s ; https://www.youtube.com/watch?v=mopNbaYHqEk
+
+Build final: DLL + preview + loader compilados. Conteúdo cifrado e conteúdo embutido no loader conferidos byte a byte; objetos e executável atualizados; TLS estático = 0.
+DLL SHA256: ec17cd85de693634ab4b5f72c8d63d869a33ccad4f0fa41d9c4a9f7d509370ba
+

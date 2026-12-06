@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Island inventory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 760px; overflow: hidden; background: #8FA3B8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF">
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: #8B8577"></div>
+  <div aria-hidden="true" style="position: absolute; left: 60px; bottom: 300px; width: 240px; height: 260px; background: #5E6E84"></div>
+  <div aria-hidden="true" style="position: absolute; left: 330px; bottom: 300px; width: 160px; height: 180px; background: #6C7C92"></div>
+  <div aria-hidden="true" style="position: absolute; right: 80px; bottom: 300px; width: 220px; height: 330px; background: #586880"></div>
+  <div aria-hidden="true" style="position: absolute; right: 330px; bottom: 300px; width: 140px; height: 200px; background: #6A7A90"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(8, 8, 12, 0.28)"></div>
+
+  <nav aria-label="Sections" style="position: absolute; left: 210px; top: 56px; width: 780px; height: 54px; display: flex; align-items: center; gap: 4px; padding: 0 8px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 27px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+    <div aria-hidden="true" style="width: 38px; height: 38px; flex: none; margin-right: 6px; display: flex; align-items: center; justify-content: center; background: #A7A2FA; border-radius: 50%">
+      <div style="width: 20px; height: 10px; box-sizing: border-box; border: 2px solid #14121F; border-radius: 5px; transform: rotate(-35deg); display: flex">
+        <div style="width: 50%; height: 100%; background: #14121F"></div>
+      </div>
+    </div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+      <sc-if value="{{ n.on }}" hint-placeholder-val="{{ false }}">
+        <button type="button" aria-current="page" style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border: 0; border-radius: 19px; background: #F4F4F8; color: #101016; font-size: 13.5px; font-weight: 700; cursor: pointer">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+          <span>{{ n.label }}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ n.off }}" hint-placeholder-val="{{ true }}">
+        <button type="button" aria-label="{{ n.label }}" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 19px; background: transparent; color: #D4D4DE; cursor: pointer">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+        </button>
+      </sc-if>
+    </sc-for>
+    <div style="flex: 1"></div>
+    <button type="button" aria-label="Search" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 19px; background: transparent; color: #D4D4DE; cursor: pointer">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14ZM20 20l-4-4"></path></svg>
+    </button>
+    <button type="button" style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 19px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">
+      <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #A7A2FA"></span>
+      <span>master</span>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B9B9C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
+    </button>
+  </nav>
+
+  <div style="position: absolute; left: 0; right: 0; top: 124px; display: flex; justify-content: center; gap: 10px">
+    <div style="display: flex; gap: 2px; padding: 3px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 19px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <button type="button" aria-pressed="true" style="height: 30px; padding: 0 16px; border: 0; border-radius: 15px; background: rgba(255, 255, 255, 0.18); color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">CT Loadout</button>
+      <button type="button" aria-pressed="false" style="height: 30px; padding: 0 16px; border: 0; border-radius: 15px; background: transparent; color: #C6C6D2; font-size: 13px; font-weight: 600; cursor: pointer">T Loadout</button>
+    </div>
+    <div style="display: flex; gap: 2px; padding: 3px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 19px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <button type="button" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: transparent; color: #E6E6EE; font-size: 13px; font-weight: 600; cursor: pointer">Skin catalog</button>
+      <button type="button" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: transparent; color: #E6E6EE; font-size: 13px; font-weight: 600; cursor: pointer">Random</button>
+      <button type="button" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: transparent; color: #E6E6EE; font-size: 13px; font-weight: 600; cursor: pointer">Options</button>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 134px; top: 182px; width: 932px; display: flex; align-items: flex-start; gap: 12px">
+
+    <section aria-label="Agent and equipment" style="width: 284px; flex: none; display: flex; flex-direction: column; gap: 12px; padding: 16px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+      <div style="position: relative; height: 262px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 16px; background: rgba(255, 255, 255, 0.05)">
+        <span style="position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.12); font-size: 11.5px; font-weight: 600; color: #E6E6EE">Live 3D · drag to rotate</span>
+        <svg role="img" aria-label="Agent 3D model placeholder" width="150" height="240" viewBox="0 0 120 240">
+          <ellipse cx="60" cy="224" rx="54" ry="10" fill="rgba(255,255,255,0.12)"></ellipse>
+          <circle cx="60" cy="26" r="15" fill="#C9C9D6"></circle>
+          <path d="M34 50h52l-6 72H40z" fill="#C9C9D6"></path>
+          <path d="M34 52l-12 60h10l10-44z" fill="#B4B4C4"></path>
+          <path d="M86 52l12 60H88l-10-44z" fill="#B4B4C4"></path>
+          <path d="M41 122h18l-3 100H42z" fill="#B4B4C4"></path>
+          <path d="M61 122h18l-1 100H64z" fill="#B4B4C4"></path>
+        </svg>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div>
+          <div style="font-size: 14px; font-weight: 700">Agent</div>
+          <div style="font-size: 12px; font-weight: 500; color: #B9B9C6">Default model</div>
+        </div>
+        <button type="button" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: #6E66E8; color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer">Change</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ slots }}" as="s" hint-placeholder-count="8">
+          <button type="button" style="position: relative; height: 54px; display: flex; align-items: center; justify-content: center; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.08); color: #E6E6EE; font-size: 11.5px; font-weight: 600; cursor: pointer">
+            <span>{{ s.label }}</span>
+            <span aria-hidden="true" style="position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 1px; background: {{ s.rar }}"></span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <sc-for list="{{ columns }}" as="col" hint-placeholder-count="3">
+      <section style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+        <h2 style="margin: 0 0 2px 2px; font-size: 15px; font-weight: 700">{{ col.title }}</h2>
+        <sc-for list="{{ col.items }}" as="w" hint-placeholder-count="5">
+          <button type="button" style="position: relative; height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; overflow: hidden; text-align: left; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.07); color: #FFFFFF; cursor: pointer">
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 13px; font-weight: 700; white-space: nowrap">{{ w.name }}</span>
+              <span style="font-size: 12px; font-weight: 500; color: #C6C6D2; white-space: nowrap">{{ w.skin }}</span>
+            </span>
+            <svg aria-hidden="true" width="58" height="30" viewBox="0 0 46 24" fill="#C9C9D6" style="flex: none; opacity: 0.7"><path d="M2 8h30v6H21l-2 8h-6l2-8H2zM32 9.5h12v2.5H32z"></path></svg>
+            <span aria-hidden="true" style="position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 1px; background: {{ w.rar }}"></span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center">
+    <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; font-size: 12.5px; font-weight: 600; color: #D4D4DE; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <span>Click a weapon to pick its skin</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (list, active) => list.map((x, i) => Object.assign({}, x, { on: i === active, off: i !== active }));
+const nav = mk([
+{ label: 'Aim', d: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8' },
+{ label: 'Visuals', d: 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12ZM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5' },
+{ label: 'Inventory', d: 'M4 8l8-4l8 4v8l-8 4l-8-4V8ZM4 8l8 4l8-4M12 12v8' },
+{ label: 'Players', d: 'M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01' },
+{ label: 'Grenades', d: 'M12 9a6 6 0 1 0 0 12a6 6 0 0 0 0-12ZM10 9V6h4v3M14 6h3l1.5 2' },
+{ label: 'Movement', d: 'M13 3L5 13h6l-1 8l8-10h-6l1-8Z' },
+{ label: 'Misc', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+{ label: 'Lua', d: 'M9 7l-5 5l5 5M15 7l5 5l-5 5' },
+{ label: 'Configs', d: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z' }
+], 2);
+const none = 'rgba(255,255,255,0.14)';
+const gold = '#E4AE39';
+const red = '#EB4B4B';
+const purple = '#8847FF';
+const slots = [
+{ label: 'Agent', rar: none }, { label: 'Medal', rar: none }, { label: 'Music', rar: none }, { label: 'Graffiti', rar: none },
+{ label: 'Knife', rar: gold }, { label: 'Gloves', rar: gold }, { label: 'Zeus', rar: none }, { label: 'C4', rar: none }
+];
+const w = (name, skin, rar) => ({ name, skin: skin || 'Default', rar: rar || none });
+const columns = [
+{ title: 'Pistols', items: [w('USP-S', 'Printstream', red), w('Dual Berettas'), w('P250'), w('Five-SeveN'), w('Desert Eagle', 'Blaze', purple)] },
+{ title: 'Mid-Tier', items: [w('MP9'), w('MP7'), w('UMP-45'), w('P90', 'Asiimov', red), w('XM1014')] },
+{ title: 'Rifles', items: [w('FAMAS'), w('M4A1-S', 'Printstream', red), w('AUG'), w('SSG 08'), w('AWP', 'Asiimov', red)] }
+];
+return { nav, slots, columns };
+}
+}
+</script>
+</body>
+</html>

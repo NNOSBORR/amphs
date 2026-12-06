@@ -1,0 +1,49 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf60:version{cd92a366-0b0d-4811-a18d-f6d472d19709} -->
+{
+	_class = "CParticleSystemDefinition"
+	m_bShouldHitboxesFallbackToRenderBounds = false
+	m_nMaxParticles = 4
+	m_BoundingBoxMin = [ 0.0, 0.0, 0.0 ]
+	m_BoundingBoxMax = [ 0.0, 0.0, 0.0 ]
+	m_flMaxDrawDistance = 10000.0
+	m_flNoDrawTimeToGoToSleep = 0.1
+	m_bShouldSort = false
+	m_nBehaviorVersion = 12
+	m_nSnapshotControlPoint = 1
+	m_flConstantLifespan = 5.0
+	m_controlPointConfigurations = 
+	[
+		{
+			m_name = "preview"
+			m_drivers = 
+			[
+				{
+					m_iAttachType = "PATTACH_WORLDORIGIN"
+					m_entityName = "self"
+				},
+				{
+					m_iControlPoint = 3
+					m_iAttachType = "PATTACH_WORLDORIGIN"
+					m_vecOffset = [ 7.0, 0.0, 0.0 ]
+					m_entityName = "self"
+				},
+			]
+			m_previewState = 
+			{
+				m_previewModel = "characters/models/ctm_diver/ctm_diver_variantc.vmdl"
+				m_sequenceName = "tools_preview"
+				m_hitboxSetName = "cstrike"
+			}
+		},
+	]
+	m_Renderers = [  ]
+	m_Children = 
+	[
+		{
+			m_ChildRef = resource:"particles/inferno_fx/incendiary_child_flame01a.vpcf"
+		},
+		{
+			m_ChildRef = resource:"particles/inferno_fx/incendiary_child_flame03a.vpcf"
+		},
+	]
+}

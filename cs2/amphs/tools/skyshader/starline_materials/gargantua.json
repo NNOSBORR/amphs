@@ -1,0 +1,30 @@
+{
+    "version": 1,
+    "id": "user.gargantua_sky",
+    "name": "Gargantua",
+    "author": "lony",
+    "license": "MIT",
+    "parameters": [
+        {
+            "id": "disk_size",
+            "label": "Disk Size",
+            "min": 0.1,
+            "max": 2.0,
+            "default": 0.8
+        },
+        {
+            "id": "glow_intensity",
+            "label": "Glow",
+            "min": 0.1,
+            "max": 5.0,
+            "default": 1.5
+        },
+        {
+            "id": "speed",
+            "label": "Rotation Speed",
+            "min": 0.0,
+            "max": 2.0,
+            "default": 0.3
+        }
+    ]
+}

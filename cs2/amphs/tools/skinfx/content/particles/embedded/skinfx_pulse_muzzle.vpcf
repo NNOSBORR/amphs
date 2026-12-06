@@ -1,0 +1,205 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 64
+    m_nViewModelEffect = "INHERITABLE_BOOL_TRUE"
+    m_Emitters = [ {
+        _class = "C_OP_ContinuousEmitter"
+        m_flEmitRate = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 3
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 180.0
+        }
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_CreateFromCPs"
+        m_nIncrement = 1
+        m_nMinCP = 1
+        m_nMaxCP = 1
+    }, {
+        _class = "C_INIT_PositionOffset"
+        m_OffsetMin = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ -0.375, -0.375, -0.375 ]
+        }
+        m_OffsetMax = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.375, 0.375, 0.375 ]
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.06
+            m_flRandomMax = 0.12
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.5
+            m_flRandomMax = 0.9
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 7
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.6
+            m_flRandomMax = 0.9
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 4
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.0
+            m_flRandomMax = 360.0
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 5
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = -0.0
+            m_flRandomMax = 0.0
+        }
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_PositionLock"
+        m_bLockRot = true
+        m_TransformInput = {
+            m_nType = "PT_TYPE_CONTROL_POINT"
+            m_nControlPoint = 1
+        }
+    }, {
+        _class = "C_OP_FadeInSimple"
+        m_flFadeInTime = 0.02
+    }, {
+        _class = "C_OP_FadeOutSimple"
+        m_flFadeOutTime = 0.6
+    }, {
+        _class = "C_OP_RemapCPtoVector"
+        m_nCPInput = 2
+        m_nFieldOutput = 6
+        m_vInputMax = [ 255.0, 255.0, 255.0 ]
+        m_vOutputMax = [ 1.0, 1.0, 1.0 ]
+    }, {
+        _class = "C_OP_SpinUpdate"
+    }, {
+        _class = "C_OP_SetFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_COLLECTION_AGE"
+            m_nMapType = "PF_MAP_TYPE_CURVE"
+            m_nInputMode = "PF_INPUT_MODE_LOOPED"
+            m_flInput0 = 0.0
+            m_flInput1 = 1.4
+            m_flOutput0 = 0.0
+            m_flOutput1 = 1.4
+            m_Curve = {
+                m_spline = [ {
+                    x = 0.0
+                    y = 0.6
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                }, {
+                    x = 0.7
+                    y = 1.25
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                }, {
+                    x = 1.4
+                    y = 0.6
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                } ]
+                m_tangents = [ {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                } ]
+                m_vDomainMins = [ 0.0, 0.6 ]
+                m_vDomainMaxs = [ 1.4, 1.25 ]
+            }
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+    }, {
+        _class = "C_OP_Decay"
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/particle_glow_05.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 4.0
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 4
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_COLLECTION_AGE"
+            m_nMapType = "PF_MAP_TYPE_CURVE"
+            m_nInputMode = "PF_INPUT_MODE_LOOPED"
+            m_flInput0 = 0.0
+            m_flInput1 = 1.4
+            m_flOutput0 = 0.0
+            m_flOutput1 = 1.4
+            m_Curve = {
+                m_spline = [ {
+                    x = 0.0
+                    y = 0.3
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                }, {
+                    x = 0.7
+                    y = 1.0
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                }, {
+                    x = 1.4
+                    y = 0.3
+                    m_flSlopeIncoming = 0.0
+                    m_flSlopeOutgoing = 0.0
+                } ]
+                m_tangents = [ {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                }, {
+                    m_nIncomingTangent = "CURVE_TANGENT_SPLINE"
+                    m_nOutgoingTangent = "CURVE_TANGENT_SPLINE"
+                } ]
+                m_vDomainMins = [ 0.0, 0.3 ]
+                m_vDomainMaxs = [ 1.4, 1.0 ]
+            }
+        }
+    } ]
+}

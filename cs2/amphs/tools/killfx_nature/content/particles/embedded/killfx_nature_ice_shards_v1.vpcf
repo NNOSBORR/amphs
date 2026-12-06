@@ -1,0 +1,264 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 640
+    m_BoundingBoxMin = [ -300.0, -300.0, -64.0 ]
+    m_BoundingBoxMax = [ 300.0, 300.0, 750.0 ]
+    m_Emitters = [ {
+        _class = "C_OP_InstantaneousEmitter"
+        m_nParticlesToEmit = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 1
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 240.0
+        }
+        m_flStartTime = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 3
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.53
+        }
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_CreateFromParentParticles"
+        m_flVelocityScale = 0.0
+        m_bRandomDistribution = true
+    }, {
+        _class = "C_INIT_PositionOffset"
+        m_OffsetMin = [ -5.0, -5.0, 2.0 ]
+        m_OffsetMax = [ 5.0, 5.0, 72.0 ]
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.95
+            m_flRandomMax = 1.5
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 3
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 1.6
+            m_flRandomMax = 5.5
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 4
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.0
+            m_flRandomMax = 360.0
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 7
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.8
+            m_flRandomMax = 1.0
+        }
+    }, {
+        _class = "C_INIT_InitVec"
+        m_nOutputField = 21
+        m_bNormalizedOutput = true
+        m_InputValue = {
+            m_nType = "PVEC_TYPE_RANDOM_UNIFORM"
+            m_vRandomMin = [ -1.0, -1.0, -1.0 ]
+            m_vRandomMax = [ 1.0, 1.0, 1.0 ]
+        }
+    }, {
+        _class = "C_INIT_RandomSequence"
+        m_nSequenceMin = 0
+        m_nSequenceMax = 3
+        m_bShuffle = true
+    }, {
+        _class = "C_INIT_VelocityRadialRandom"
+        m_nControlPointNumber = 0
+        m_fSpeedMin = 150.0
+        m_fSpeedMax = 400.0
+        m_vecLocalCoordinateSystemSpeedScale = [ 1.0, 1.0, 0.4 ]
+    }, {
+        _class = "C_INIT_VelocityRandom"
+        m_LocalCoordinateSystemSpeedMin = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ -50.0, -50.0, 60.0 ]
+        }
+        m_LocalCoordinateSystemSpeedMax = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 50.0, 50.0, 280.0 ]
+        }
+    }, {
+        _class = "C_INIT_ScaleVelocity"
+        m_vecScale = {
+            m_nType = "PVEC_TYPE_FLOAT_COMPONENTS"
+            m_FloatComponentX = {
+                m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+                m_nControlPoint = 3
+                m_nVectorComponent = 1
+                m_nMapType = "PF_MAP_TYPE_MULT"
+                m_flMultFactor = 1.0
+            }
+            m_FloatComponentY = {
+                m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+                m_nControlPoint = 3
+                m_nVectorComponent = 1
+                m_nMapType = "PF_MAP_TYPE_MULT"
+                m_flMultFactor = 1.0
+            }
+            m_FloatComponentZ = {
+                m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+                m_nControlPoint = 3
+                m_nVectorComponent = 1
+                m_nMapType = "PF_MAP_TYPE_MULT"
+                m_flMultFactor = 1.0
+            }
+        }
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_BasicMovement"
+        m_Gravity = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, -650.0 ]
+        }
+        m_fDrag = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.012
+        }
+    }, {
+        _class = "C_OP_RotateVector"
+        m_nFieldOutput = 21
+        m_vecRotAxisMin = [ -1.0, -1.0, -1.0 ]
+        m_vecRotAxisMax = [ 1.0, 1.0, 1.0 ]
+        m_flRotRateMin = 600.0
+        m_flRotRateMax = 1700.0
+        m_flScale = {
+            m_nType = "PF_TYPE_PARTICLE_SPEED"
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 12.0
+            m_flInput1 = 70.0
+            m_flOutput0 = 0.0
+            m_flOutput1 = 1.0
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+    }, {
+        _class = "C_OP_InterpolateRadius"
+        m_flStartTime = 0.72
+        m_flEndTime = 1.0
+        m_flStartScale = 1.0
+        m_flEndScale = 0.35
+        m_flBias = 0.5
+    }, {
+        _class = "C_OP_FadeOutSimple"
+        m_flFadeOutTime = 0.3
+    }, {
+        _class = "C_OP_RemapCPtoVector"
+        m_nCPInput = 1
+        m_nFieldOutput = 6
+        m_vInputMax = [ 255.0, 255.0, 255.0 ]
+        m_vOutputMax = [ 1.0, 1.0, 1.0 ]
+    }, {
+        _class = "C_OP_Decay"
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particles/amphs_killfx_nature/ice_shard.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ALPHA"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_nOrientationType = "PARTICLE_ORIENTATION_ALIGN_TO_PARTICLE_NORMAL"
+        m_flAnimationRate = 0.0
+    }, {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particles/amphs_killfx_nature/ice_shard.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 2.6
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.55
+        }
+        m_nOrientationType = "PARTICLE_ORIENTATION_ALIGN_TO_PARTICLE_NORMAL"
+        m_flAnimationRate = 0.0
+    } ]
+    m_Constraints = [ {
+        _class = "C_OP_WorldTraceConstraint"
+        m_nCollisionMode = "COLLISION_MODE_PER_FRAME_PLANESET"
+        m_nCollisionModeMin = "COLLISION_MODE_PER_FRAME_PLANESET"
+        m_nTraceSet = "PARTICLE_TRACE_SET_STATIC"
+        m_CollisionGroupName = "DEBRIS"
+        m_bWorldOnly = true
+        m_flBounceAmount = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.25
+            m_flRandomMax = 0.5
+        }
+        m_flSlideAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.35
+        }
+        m_flRandomDirScale = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.25
+        }
+        m_bDecayBounce = true
+        m_bSetNormal = true
+        m_flStopSpeed = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 18.0
+        }
+    } ]
+}

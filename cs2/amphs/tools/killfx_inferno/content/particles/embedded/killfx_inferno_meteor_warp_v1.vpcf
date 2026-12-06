@@ -1,0 +1,92 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 2
+    m_BoundingBoxMin = [ -620.0, -620.0, -64.0 ]
+    m_BoundingBoxMax = [ 620.0, 620.0, 1550.0 ]
+    m_Emitters = [ {
+        _class = "C_OP_InstantaneousEmitter"
+        m_nParticlesToEmit = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_CreateWithinBox"
+        m_vecMin = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 30.0 ]
+        }
+        m_vecMax = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 30.0 ]
+        }
+        m_nControlPointNumber = 0
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = 0.45
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 3
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 230.0
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 4
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.0
+            m_flRandomMax = 6.283
+        }
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_InterpolateRadius"
+        m_flStartTime = 0.0
+        m_flEndTime = 1.0
+        m_flStartScale = 0.1
+        m_flEndScale = 1.0
+        m_flBias = 0.8
+    }, {
+        _class = "C_OP_FadeOutSimple"
+        m_flFadeOutTime = 0.7
+    }, {
+        _class = "C_OP_Decay"
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/warp5_explosion.vtex"
+        } ]
+        m_bRefract = true
+        m_flRefractAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.08
+        }
+        m_nRefractBlurRadius = 0
+        m_nRefractBlurType = "BLURFILTER_BOX"
+        m_bGammaCorrectVertexColors = false
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_flAnimationRate = 0.0
+    } ]
+}

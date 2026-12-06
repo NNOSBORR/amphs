@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Island players and 3D preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 760px; overflow: hidden; background: #8FA3B8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF">
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: #8B8577"></div>
+  <div aria-hidden="true" style="position: absolute; left: 60px; bottom: 300px; width: 240px; height: 260px; background: #5E6E84"></div>
+  <div aria-hidden="true" style="position: absolute; left: 330px; bottom: 300px; width: 160px; height: 180px; background: #6C7C92"></div>
+  <div aria-hidden="true" style="position: absolute; right: 80px; bottom: 300px; width: 220px; height: 330px; background: #586880"></div>
+  <div aria-hidden="true" style="position: absolute; right: 330px; bottom: 300px; width: 140px; height: 200px; background: #6A7A90"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(8, 8, 12, 0.28)"></div>
+
+  <nav aria-label="Sections" style="position: absolute; left: 210px; top: 56px; width: 780px; height: 54px; display: flex; align-items: center; gap: 4px; padding: 0 8px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 27px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+    <div aria-hidden="true" style="width: 38px; height: 38px; flex: none; margin-right: 6px; display: flex; align-items: center; justify-content: center; background: #A7A2FA; border-radius: 50%">
+      <div style="width: 20px; height: 10px; box-sizing: border-box; border: 2px solid #14121F; border-radius: 5px; transform: rotate(-35deg); display: flex">
+        <div style="width: 50%; height: 100%; background: #14121F"></div>
+      </div>
+    </div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+      <sc-if value="{{ n.on }}" hint-placeholder-val="{{ false }}">
+        <button type="button" aria-current="page" style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border: 0; border-radius: 19px; background: #F4F4F8; color: #101016; font-size: 13.5px; font-weight: 700; cursor: pointer">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+          <span>{{ n.label }}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ n.off }}" hint-placeholder-val="{{ true }}">
+        <button type="button" aria-label="{{ n.label }}" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 19px; background: transparent; color: #D4D4DE; cursor: pointer">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+        </button>
+      </sc-if>
+    </sc-for>
+    <div style="flex: 1"></div>
+    <button type="button" aria-label="Search" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 19px; background: transparent; color: #D4D4DE; cursor: pointer">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14ZM20 20l-4-4"></path></svg>
+    </button>
+    <button type="button" style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 19px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">
+      <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #A7A2FA"></span>
+      <span>master</span>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B9B9C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
+    </button>
+  </nav>
+
+  <div style="position: absolute; left: 0; right: 0; top: 124px; display: flex; justify-content: center; gap: 10px">
+    <div style="display: flex; gap: 2px; padding: 3px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 19px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <sc-for list="{{ pages }}" as="p" hint-placeholder-count="4">
+        <sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}">
+          <button type="button" aria-pressed="true" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: rgba(255, 255, 255, 0.18); color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">{{ p.label }}</button>
+        </sc-if>
+        <sc-if value="{{ p.off }}" hint-placeholder-val="{{ true }}">
+          <button type="button" aria-pressed="false" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: transparent; color: #C6C6D2; font-size: 13px; font-weight: 600; cursor: pointer">{{ p.label }}</button>
+        </sc-if>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 2px; padding: 3px; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 19px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+      <sc-for list="{{ teams }}" as="t" hint-placeholder-count="3">
+        <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}">
+          <button type="button" aria-pressed="true" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: #6E66E8; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">{{ t.label }}</button>
+        </sc-if>
+        <sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}">
+          <button type="button" aria-pressed="false" style="height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: transparent; color: #C6C6D2; font-size: 13px; font-weight: 600; cursor: pointer">{{ t.label }}</button>
+        </sc-if>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 134px; top: 182px; width: 932px; display: flex; align-items: flex-start; gap: 16px">
+
+    <section aria-label="Enemy" style="width: 290px; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 18px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+      <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Enemy</h2>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ enemy }}" as="r" hint-placeholder-count="3">
+          <sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 10px; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+              <span style="flex: 1; font-size: 13.5px; font-weight: 600">{{ r.label }}</span>
+              <span role="img" aria-label="Color" style="width: 18px; height: 18px; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 6px; background: {{ r.color }}"></span>
+              <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box; border-radius: 11px; background: #6E66E8"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ r.off }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; gap: 10px; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+              <span style="flex: 1; font-size: 13.5px; font-weight: 500; color: #D4D4DE">{{ r.label }}</span>
+              <span role="img" aria-label="Color" style="width: 18px; height: 18px; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 6px; background: {{ r.color }}"></span>
+              <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; border-radius: 11px; background: rgba(255, 255, 255, 0.14)"><span style="width: 16px; height: 16px; border-radius: 50%; background: #C9C9D4"></span></span>
+            </div>
+          </sc-if>
+        </sc-for>
+        <div style="display: flex; align-items: center; gap: 10px; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+          <span style="flex: 1; font-size: 13.5px; font-weight: 500; color: #D4D4DE">Custom Model</span>
+          <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; border-radius: 11px; background: rgba(255, 255, 255, 0.14)"><span style="width: 16px; height: 16px; border-radius: 50%; background: #C9C9D4"></span></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+        <span style="font-size: 12px; font-weight: 600; color: #B9B9C6">ESP elements</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{ elements }}" as="e" hint-placeholder-count="8">
+            <sc-if value="{{ e.on }}" hint-placeholder-val="{{ false }}">
+              <button type="button" aria-pressed="true" style="height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: #6E66E8; color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer">{{ e.label }}</button>
+            </sc-if>
+            <sc-if value="{{ e.off }}" hint-placeholder-val="{{ true }}">
+              <button type="button" aria-pressed="false" style="height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.10); color: #D4D4DE; font-size: 12.5px; font-weight: 600; cursor: pointer">{{ e.label }}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; font-weight: 500; color: #B9B9C6">Tap to add, then drag it on the model</span>
+      </div>
+    </section>
+
+    <section aria-label="3D preview" style="position: relative; width: 320px; height: 470px; flex: none; overflow: hidden; box-sizing: border-box; background: rgba(16, 16, 22, 0.62); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+      <span style="position: absolute; left: 12px; top: 12px; padding: 3px 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.12); font-size: 11.5px; font-weight: 600; color: #E6E6EE">Live 3D · drag to rotate</span>
+      <div aria-hidden="true" style="position: absolute; left: 50%; top: 44px; bottom: 44px; width: 1px; background: rgba(255, 255, 255, 0.28)"></div>
+      <svg role="img" aria-label="Player model with ESP elements" width="320" height="400" viewBox="0 0 320 400" style="position: absolute; left: 0; top: 34px">
+        <ellipse cx="160" cy="352" rx="92" ry="15" fill="rgba(255,255,255,0.12)"></ellipse>
+        <circle cx="160" cy="92" r="24" fill="#C9C9D6"></circle>
+        <path d="M119 130h82l-10 112h-62z" fill="#C9C9D6"></path>
+        <path d="M119 133l-19 94h16l16-70z" fill="#B4B4C4"></path>
+        <path d="M201 133l19 94h-16l-16-70z" fill="#B4B4C4"></path>
+        <path d="M130 242h28l-5 106h-22z" fill="#B4B4C4"></path>
+        <path d="M162 242h28l-1 106h-22z" fill="#B4B4C4"></path>
+        <path d="M119 130h41v112h-31z" fill="#A7A2FA" opacity="0.55"></path>
+        <rect x="92" y="58" width="136" height="296" fill="none" stroke="#FFFFFF" stroke-width="1.5"></rect>
+        <rect x="80" y="58" width="5" height="296" fill="rgba(0,0,0,0.45)"></rect>
+        <rect x="80" y="100" width="5" height="254" fill="#7BE08A"></rect>
+        <text x="160" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">enemy</text>
+        <text x="160" y="374" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">AK-47</text>
+        <text x="160" y="390" text-anchor="middle" font-size="11" font-weight="500" fill="#D4D4DE">24 m</text>
+      </svg>
+      <span style="position: absolute; left: 14px; bottom: 12px; font-size: 12px; font-weight: 600; color: #D4D4DE">Behind walls</span>
+      <span style="position: absolute; right: 14px; bottom: 12px; font-size: 12px; font-weight: 600; color: #D4D4DE">Visible</span>
+    </section>
+
+    <section aria-label="Enemy model" style="width: 290px; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 18px; box-sizing: border-box; background: rgba(16, 16, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+      <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Enemy Model</h2>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ model }}" as="r" hint-placeholder-count="7">
+          <sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 10px; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+              <span style="flex: 1; font-size: 13.5px; font-weight: 600">{{ r.label }}</span>
+              <span role="img" aria-label="Color" style="width: 18px; height: 18px; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 6px; background: {{ r.color }}"></span>
+              <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box; border-radius: 11px; background: #6E66E8"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ r.off }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; gap: 10px; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
+              <span style="flex: 1; font-size: 13.5px; font-weight: 500; color: #D4D4DE">{{ r.label }}</span>
+              <span role="img" aria-label="Color" style="width: 18px; height: 18px; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 6px; background: {{ r.color }}"></span>
+              <span aria-hidden="true" style="width: 38px; height: 22px; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; border-radius: 11px; background: rgba(255, 255, 255, 0.14)"><span style="width: 16px; height: 16px; border-radius: 50%; background: #C9C9D4"></span></span>
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+      <button type="button" style="height: 34px; margin-top: 6px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Material for Player</button>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (list, active) => list.map((x, i) => Object.assign({}, x, { on: i === active, off: i !== active }));
+const nav = mk([
+{ label: 'Aim', d: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8' },
+{ label: 'Visuals', d: 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12ZM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5' },
+{ label: 'Inventory', d: 'M4 8l8-4l8 4v8l-8 4l-8-4V8ZM4 8l8 4l8-4M12 12v8' },
+{ label: 'Players', d: 'M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01' },
+{ label: 'Grenades', d: 'M12 9a6 6 0 1 0 0 12a6 6 0 0 0 0-12ZM10 9V6h4v3M14 6h3l1.5 2' },
+{ label: 'Movement', d: 'M13 3L5 13h6l-1 8l8-10h-6l1-8Z' },
+{ label: 'Misc', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+{ label: 'Lua', d: 'M9 7l-5 5l5 5M15 7l5 5l-5 5' },
+{ label: 'Configs', d: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z' }
+], 1);
+const pages = mk(['Players', 'World ESP', 'World Visuals', 'Materials'].map((label) => ({ label })), 0);
+const teams = mk(['Enemies', 'Teammates', 'Local'].map((label) => ({ label })), 0);
+const row = (label, color, on) => ({ label, color, on: on, off: !on });
+const enemy = [
+row('Offscreen Arrow', '#FFFFFF', true),
+row('Sounds', '#7C8CF0', false),
+row('Footprints', '#F0706C', false)
+];
+const flag = (label, on) => ({ label, on: on, off: !on });
+const elements = [flag('Box', true), flag('Name', true), flag('Health', true), flag('Weapon', true), flag('Distance', true), flag('Skeleton', false), flag('Ammo', false), flag('Flags', false)];
+const model = [
+row('Player', '#A7A2FA', true),
+row('Behind Walls', '#FFFFFF', true),
+row('Overlay', '#FFFFFF', false),
+row('Backtrack', '#FFFFFF', false),
+row('On Shot', '#F0706C', false),
+row('Ragdolls', '#FFFFFF', false),
+row('Glow', '#FFFFFF', false)
+];
+return { nav, pages, teams, enemy, elements, model };
+}
+}
+</script>
+</body>
+</html>

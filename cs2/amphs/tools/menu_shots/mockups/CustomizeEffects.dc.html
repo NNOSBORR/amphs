@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customize popup, Effects tab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 460px; height: 652px; overflow: hidden; background: #8FA3B8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF">
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 250px; background: #8B8577"></div>
+  <div aria-hidden="true" style="position: absolute; left: 30px; bottom: 250px; width: 170px; height: 260px; background: #5E6E84"></div>
+  <div aria-hidden="true" style="position: absolute; right: 40px; bottom: 250px; width: 150px; height: 330px; background: #586880"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(8, 8, 12, 0.30)"></div>
+
+  <section aria-label="Customize" style="position: absolute; left: 40px; top: 40px; width: 380px; height: 572px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: rgba(16, 16, 22, 0.90); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+
+    <header style="display: flex; align-items: center; gap: 10px; height: 32px; flex: none">
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+        <h1 style="margin: 0; font-size: 15px; line-height: 18px; font-weight: 700">Customize</h1>
+        <p style="margin: 0; font-size: 11.5px; line-height: 14px; font-weight: 500; color: #B4B4C2">AK-47 | Neon Rider</p>
+      </div>
+      <button type="button" aria-label="Close" style="width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.10); color: #E6E6EE; cursor: pointer">
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+      </button>
+    </header>
+
+    <nav aria-label="Customize sections" style="flex: none; display: flex; gap: 2px; padding: 3px; background: rgba(255, 255, 255, 0.06); border-radius: 12px">
+      <button type="button" aria-pressed="false" style="flex: 1; height: 30px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: #C6C6D2; font-size: 12.5px; font-weight: 600; cursor: pointer">
+        <span>Skin</span>
+        <span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A7A2FA"></span>
+      </button>
+      <button type="button" aria-pressed="true" style="flex: 1; height: 30px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.17); color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer">
+        <span>Effects</span>
+        <span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A7A2FA"></span>
+      </button>
+    </nav>
+
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px">
+
+      <section aria-label="Particles" style="display: flex; flex-direction: column; gap: 8px; padding: 9px 12px 12px; background: rgba(255, 255, 255, 0.055); border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 8px; height: 26px">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A7A2FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.500 15.5L6 18"></path></svg>
+          <h2 style="flex: 1; margin: 0; font-size: 13px; line-height: 16px; font-weight: 700">Particles</h2>
+          <button type="button" aria-haspopup="listbox" style="height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 10px; border: 0; border-radius: 9px; background: rgba(110, 102, 232, 0.30); color: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer">
+            <span>Flames</span>
+            <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
+          </button>
+        </div>
+        <div style="height: 1px; background: rgba(255, 255, 255, 0.07)"></div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 26px">
+          <span style="width: 64px; flex: none; font-size: 12px; font-weight: 600; color: #D4D4DE">Color</span>
+          <span style="flex: 1"></span>
+          <button type="button" style="height: 26px; display: flex; align-items: center; gap: 8px; padding: 0 9px 0 5px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 11.5px; font-weight: 600; cursor: pointer">
+            <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 5px; background: #FF7A2B"></span>
+            <span>#FF7A2B</span>
+          </button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 28px">
+          <span style="width: 64px; flex: none; font-size: 12px; font-weight: 600; color: #D4D4DE">Area</span>
+          <div style="flex: 1; display: flex; gap: 2px; padding: 2px; background: rgba(255, 255, 255, 0.06); border-radius: 9px">
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Muzzle</button>
+            <button type="button" aria-pressed="true" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: rgba(255, 255, 255, 0.17); color: #FFFFFF; font-size: 11.5px; font-weight: 700; cursor: pointer">Outline</button>
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Both</button>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 28px">
+          <span style="width: 64px; flex: none; font-size: 12px; font-weight: 600; color: #D4D4DE">Size</span>
+          <div style="flex: 1; display: flex; gap: 2px; padding: 2px; background: rgba(255, 255, 255, 0.06); border-radius: 9px">
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Small</button>
+            <button type="button" aria-pressed="true" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: rgba(255, 255, 255, 0.17); color: #FFFFFF; font-size: 11.5px; font-weight: 700; cursor: pointer">Normal</button>
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Large</button>
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Huge</button>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 28px">
+          <span style="width: 64px; flex: none; font-size: 12px; font-weight: 600; color: #D4D4DE">Density</span>
+          <div style="flex: 1; display: flex; gap: 2px; padding: 2px; background: rgba(255, 255, 255, 0.06); border-radius: 9px">
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Low</button>
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Normal</button>
+            <button type="button" aria-pressed="true" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: rgba(255, 255, 255, 0.17); color: #FFFFFF; font-size: 11.5px; font-weight: 700; cursor: pointer">High</button>
+            <button type="button" aria-pressed="false" style="flex: 1; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #C6C6D2; font-size: 11.5px; font-weight: 600; cursor: pointer">Max</button>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 24px">
+          <span style="flex: 1; font-size: 12px; font-weight: 600; color: #D4D4DE">FX glow</span>
+          <button type="button" aria-pressed="true" aria-label="FX glow" style="position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: #6E66E8; cursor: pointer">
+            <span aria-hidden="true" style="position: absolute; left: 19px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF"></span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Glow" style="display: flex; align-items: center; gap: 8px; height: 44px; box-sizing: border-box; padding: 0 12px; background: rgba(255, 255, 255, 0.055); border-radius: 12px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A7A2FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10ZM12 2v2M12 20v2M2 12h2M20 12h2"></path></svg>
+        <h2 style="flex: 1; margin: 0; font-size: 13px; line-height: 16px; font-weight: 700">Glow</h2>
+        <span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 5px; background: #48E0C8"></span>
+        <button type="button" aria-haspopup="listbox" style="height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 10px; border: 0; border-radius: 9px; background: rgba(110, 102, 232, 0.30); color: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer">
+          <span>Pulse</span>
+          <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
+        </button>
+        <button type="button" aria-label="Open glow settings" aria-expanded="false" style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.10); color: #E6E6EE; cursor: pointer">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"></path></svg>
+        </button>
+      </section>
+
+      <section aria-label="Shader" style="display: flex; align-items: center; gap: 8px; height: 44px; box-sizing: border-box; padding: 0 12px; background: rgba(255, 255, 255, 0.055); border-radius: 12px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4B4C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500l8-4.500M12 12v9"></path></svg>
+        <h2 style="flex: 1; margin: 0; font-size: 13px; line-height: 16px; font-weight: 700">Shader</h2>
+        <button type="button" aria-haspopup="listbox" style="height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 10px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.10); color: #C6C6D2; font-size: 12px; font-weight: 600; cursor: pointer">
+          <span>None</span>
+          <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6-6"></path></svg>
+        </button>
+      </section>
+
+      <section aria-label="Knife trail" style="display: flex; align-items: center; gap: 8px; height: 44px; box-sizing: border-box; padding: 0 12px; background: rgba(255, 255, 255, 0.03); border-radius: 12px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8E8E9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4-1 6-5 9-8s5-4 7-4M4 12c3 0 5-2 7-4"></path></svg>
+        <h2 style="flex: 1; margin: 0; font-size: 13px; line-height: 16px; font-weight: 700; color: #A9A9B8">Trail</h2>
+        <span style="font-size: 11.5px; font-weight: 500; color: #A9A9B8">knives only</span>
+      </section>
+    </div>
+
+    <footer style="flex: none; display: flex; align-items: center; gap: 6px; height: 34px">
+      <button type="button" style="flex: 1; height: 34px; padding: 0; border: 0; border-radius: 11px; background: #6E66E8; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">Add Item</button>
+      <button type="button" style="height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 11px; background: rgba(255, 255, 255, 0.10); color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4 4l8-9M11 16l1 1l8-9"></path></svg>
+        <span>Both teams</span>
+      </button>
+      <button type="button" aria-label="Remove skin" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 11px; background: rgba(240, 100, 125, 0.16); color: #F7A8B6; cursor: pointer">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg>
+      </button>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":460,"height":652}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

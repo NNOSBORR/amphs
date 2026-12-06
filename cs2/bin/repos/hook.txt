@@ -1,0 +1,203 @@
+
+
+Módulo alvo: client.dll — TUDO resolvido por SIG SCAN em runtime
+(nunca RVA fixo, quebra a cada update do CS2).
+
+São só 3 HOOKS de verdade. O resto é chamada direta de função do jogo
+(ponteiro resolvido por sig, chamado por nós — não é hook).
+
+
+=====================================================================
+ HOOK 1 — WeaponPostNetworkUpdate  (o coração — aplica a skin)
+=====================================================================
+Sig (client.dll):
+  48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 E8 ? ? ? ? BA
+
+Instalação:
+  fn = SigScan(client.dll, sig)
+  MH_CreateHook(fn, hk_WeaponPostNetUpdate, &orig)
+
+Pseudocódigo:
+  char hk_WeaponPostNetUpdate(weapon):
+      se skinchanger desligado:
+          return orig(weapon)
+
+      se weapon não é do player local:
+          return orig(weapon)
+
+      def = weapon->m_AttributeManager.m_Item.m_iItemDefinitionIndex
+      cfg = configDeSkin[def]            // o que o user escolheu no menu
+
+      se cfg existe e cfg.enabled:
+          itemView = &weapon->m_AttributeManager.m_Item
+
+          // faz o jogo tratar o item como "nosso" (não do GC)
+          itemView->m_iItemIDHigh = -1
+          itemView->m_iAccountID  = localSteamID32
+
+          // escreve os atributos econ (via funções diretas, seção B)
+          SetAttr(itemView, "paint kit",  cfg.paintKit)   // uint,  attr 6
+          SetAttr(itemView, "seed",       cfg.seed)       // uint,  attr 7
+          SetAttr(itemView, "wear",       cfg.wear)       // float, attr 8
+
+          // FACA: além dos attrs, troca o modelo
+          se def é faca (500..525) e cfg.knifeModel != modelo atual:
+              itemView->m_iItemDefinitionIndex = cfg.knifeDef
+              fnSetModel(weapon, caminhoModeloDaFaca)     // ex: weapons/models/knife/...
+              fnUpdateSubClass(weapon)                    // re-liga subclass/anim
+              fnSetBodyGroup(weapon, "body", 0)
+
+      // deixa o fluxo nativo rodar — ele mesmo rebake o visual
+      return orig(weapon)
+
+Por que funciona: essa função roda TODA vez que a arma atualiza da
+rede (spawn, trocar de arma, round novo). Escrevendo os attrs ANTES
+de chamar a original, o próprio engine renderiza a skin — não precisa
+de hook de FireEvent/game event nenhum.
+
+
+=====================================================================
+ HOOK 2 — EquipItemInLoadout  (CCSInventoryManager)
+=====================================================================
+Sig (client.dll):
+  48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 89 54 24 ? 57 41 54 41 55
+  41 56 41 57 48 83 EC ? 0F B7 FA
+
+Assinatura da função:
+  char EquipItemInLoadout(mgr, uint team, int slot, uint64 itemID)
+
+Pseudocódigo:
+  char hk_EquipItemInLoadout(mgr, team, slot, itemID):
+      // user equipou um item NOSSO (criado por nós no inventário)?
+      se itemID está em g_AddedItems:
+          guarda (team, slot) -> itemID       // loadout custom por time
+          marca re-apply (força HOOK 1 rodar de novo nas armas vivas)
+
+      return orig(mgr, team, slot, itemID)
+
+Uso: é o que deixa a faca/luva/skin custom "equipada de verdade" pelo
+fluxo nativo do jogo (picker do inventário funciona normal).
+
+
+=====================================================================
+ HOOK 3 — CanEquipItemInSlot  (companheiro do HOOK 2)
+=====================================================================
+Sig (client.dll):
+  48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ?
+  44 0F B7 FA
+
+Pseudocódigo:
+  char hk_CanEquipItemInSlot(mgr, team, slot, itemID):
+      se itemID está em g_AddedItems:
+          return 1                            // sempre pode equipar o nosso
+      return orig(mgr, team, slot, itemID)
+
+Por que precisa: o picker chama CanEquip ANTES do Equip. Item criado
+por nós reprova nos checks nativos (não existe no GC) → sem esse hook
+o Equip nem é chamado e a skin "fica na anterior".
+
+
+=====================================================================
+ B) CHAMADAS DIRETAS (sig scan → ponteiro → nós chamamos)
+=====================================================================
+Essas NÃO são hooks. Resolve 1x no inject e chama quando precisar.
+
+  fnGetInventoryManager()        // singleton CCSInventoryManager
+  fnGetEconItemSystem()          // p/ criar itens no inventário local
+  fnCreateEconItem()             // aloca CEconItem novo
+  fnCreateBaseTypeCache(...)     // type cache do SOC (shared objects)
+
+  fnGetSchemaWrapper()           // schema de items
+  fnGetAttribDefByName(schema, "paint kit" / "seed" / "wear")
+  fnSetDynAttrUint(econItem, attrDef, &valorU32)    // paint kit, seed
+  fnSetDynAttrFloat(econItem, attrDef, &valorF32)   // wear
+
+  fnSetModel(entity, "caminho/modelo.vmdl")         // faca + agente
+  fnUpdateSubClass(entity)                          // rebind subclass
+  fnSetBodyGroup(entity, nome, valor)
+  fnUpdateComposite(entity, false)                  // rebake material
+  fnRegenerateSkins()                               // rebake GLOBAL (tudo)
+
+  fnGameAlloc(size) / fnGameFree(ptr)               // heap do tier0
+      // qualquer buffer que o engine vai guardar TEM que vir daqui
+
+Helper usado nos hooks acima:
+  SetAttr(itemView, nomeAttr, valor):
+      econItem = itemView->m_pEconItem (ou SOC do item)
+      def = fnGetAttribDefByName(fnGetSchemaWrapper(), nomeAttr)
+      se valor é float: fnSetDynAttrFloat(econItem, def, &valor)
+      senão:            fnSetDynAttrUint (econItem, def, &valor)
+
+
+=====================================================================
+ C) LUVAS — sem hook próprio (usa tick + HOOKS 2/3)
+=====================================================================
+Luva NÃO é entity de rede separada: é um C_EconItemView EMBEDDED no
+pawn em pawn + Offsets::m_EconGloves.
+
+Pseudocódigo (roda no tick / FrameStageNotify):
+  AplicarLuva(localPawn, cfg):
+      gloves = localPawn + m_EconGloves          // item view embedded
+
+      // 1) cria o item de luva no inventário local (1x só)
+      se g_GloveItemID == 0:
+          item = fnCreateEconItem()
+          item.def   = cfg.gloveDef              // ex: 5027 specialist
+          SetAttr(item, "paint kit", cfg.paintKit)
+          SetAttr(item, "seed",      cfg.seed)
+          SetAttr(item, "wear",      cfg.wear)
+          adiciona no SOC/inventário local        // BerserkSkins approach
+          g_GloveItemID = item.id
+          registra em g_AddedItems               // p/ HOOKS 2 e 3
+
+      // 2) escreve o item view embedded do pawn
+      gloves->m_iItemDefinitionIndex = cfg.gloveDef
+      gloves->m_iItemIDHigh = -1
+      SetAttr(gloves, "paint kit", cfg.paintKit)
+      SetAttr(gloves, "seed",      cfg.seed)
+      SetAttr(gloves, "wear",      cfg.wear)
+
+      // 3) força o corpo a atualizar
+      localPawn->m_bNeedToReequipGloves = true   // (bodygroup/subclass)
+      fnUpdateSubClass(entidadeDaLuva)
+      fnRegenerateSkins()                        // rebake (throttle! 1x)
+
+Cuidado: rebake global é caro — chamar 1x quando algo mudou, nunca
+todo frame (spam de regen já crashou driver NVIDIA).
+
+
+=====================================================================
+ D) AGENTES (player model) — sem hook próprio (usa tick)
+=====================================================================
+Pseudocódigo (roda no tick, re-aplica no spawn):
+  AplicarAgente(localPawn, cfg):
+      se cfg.agentDef <= 0: return
+
+      modelPath = tabelaAgentes[cfg.agentDef]    // def -> "characters/....vmdl"
+      se modelPath vazio: return
+
+      // só re-aplica se mudou ou se acabou de spawnar
+      se cfg.agentDef == g_lastAgentDef e nãoRespawnou: return
+
+      fnSetModel(localPawn, modelPath)
+      g_lastAgentDef = cfg.agentDef
+
+Detecção de respawn: comparar spawn time / lifestate do pawn — o
+modelo volta ao default a cada respawn, então re-aplicar.
+
+
+=====================================================================
+ E) ORDEM DE INICIALIZAÇÃO (Install)
+=====================================================================
+  1. Esperar client.dll carregado + em jogo (módulos prontos)
+  2. Resolver TODAS as sigs da seção B (se alguma falhar → logar e
+     desligar só a parte afetada, não crashar)
+  3. MH_CreateHook + MH_EnableHook:
+       HOOK 1  WeaponPostNetworkUpdate
+       HOOK 2  EquipItemInLoadout
+       HOOK 3  CanEquipItemInSlot
+  4. No tick (FrameStageNotify): AplicarLuva + AplicarAgente +
+     marcar re-apply quando o user mexer no menu
+
+  Regra de ouro: todo call de função do jogo dentro de SEH
+  (__try/__except) — sig stale não pode derrubar o processo.

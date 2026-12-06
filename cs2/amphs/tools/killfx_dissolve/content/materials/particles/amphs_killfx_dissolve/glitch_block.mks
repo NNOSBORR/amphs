@@ -1,0 +1,18 @@
+sequence 0
+loop
+frame glitch_block_00.png 1
+sequence 1
+loop
+frame glitch_block_01.png 1
+sequence 2
+loop
+frame glitch_block_02.png 1
+sequence 3
+loop
+frame glitch_block_03.png 1
+sequence 4
+loop
+frame glitch_block_04.png 1
+sequence 5
+loop
+frame glitch_block_05.png 1

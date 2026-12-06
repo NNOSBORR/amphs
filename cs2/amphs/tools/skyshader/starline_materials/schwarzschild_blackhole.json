@@ -1,0 +1,37 @@
+{
+    "version": 1,
+    "id": "user.schwarzschild_blackhole",
+    "name": "Schwarzschild Black Hole",
+    "author": "lony",
+    "license": "MIT",
+    "parameters": [
+        {
+            "id": "disk_brightness",
+            "label": "Disk Brightness",
+            "min": 0.2,
+            "max": 5.0,
+            "default": 1.2
+        },
+        {
+            "id": "flow_speed",
+            "label": "Accretion Flow",
+            "min": 0.1,
+            "max": 3.0,
+            "default": 0.8
+        },
+        {
+            "id": "doppler_strength",
+            "label": "Doppler Shift",
+            "min": 0.0,
+            "max": 2.5,
+            "default": 1.0
+        },
+        {
+            "id": "photon_ring",
+            "label": "Photon Ring",
+            "min": 0.5,
+            "max": 5.0,
+            "default": 2.0
+        }
+    ]
+}

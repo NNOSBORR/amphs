@@ -1,0 +1,12 @@
+sequence 0
+loop
+frame glitch_bar_00.png 1
+sequence 1
+loop
+frame glitch_bar_01.png 1
+sequence 2
+loop
+frame glitch_bar_02.png 1
+sequence 3
+loop
+frame glitch_bar_03.png 1

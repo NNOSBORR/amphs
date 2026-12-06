@@ -1,0 +1,9 @@
+sequence 0
+loop
+frame ice_crystal_s0.png 1
+sequence 1
+frame ice_crystal_s1.png 1
+sequence 2
+frame ice_crystal_s2.png 1
+sequence 3
+frame ice_crystal_s3.png 1

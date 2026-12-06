@@ -1,0 +1,18 @@
+---------------
+Parent file: F:\SteamLibrary\steamapps\common\Counter-Strike Global Offensive\game\csgo\shaders_pc_dir.vpk
+File: shaders\vfx\smoke_volume_pc_50_features.vcs
+Exception: ValveResourceFormat.Utils.UnexpectedMagicException: Only VCS file versions 59 through 71 are supported for variable 'vcsFileVersion': 72 (0x48)
+   at ValveResourceFormat.CompiledShader.VfxProgramData.ThrowIfNotSupported(Int32 vcsFileVersion) in /_/ValveResourceFormat/CompiledShader/VfxProgramData.cs:line 580
+   at ValveResourceFormat.CompiledShader.VfxProgramData.VfxCreateFromResource(Resource resource) in /_/ValveResourceFormat/CompiledShader/VfxProgramData.cs:line 466
+   at ValveResourceFormat.CompiledShader.ShaderCollection.GetShaderCollection(String targetFilename, Package vrfPackage) in /_/ValveResourceFormat/CompiledShader/ShaderCollection.cs:line 77
+   at CLI.Decompiler.ProcessVPKEntries(String parentPath, Package package, IFileLoader fileLoader, String type, Dictionary`2 manifestData, Boolean useOutputAsDirectory) in /_/CLI/Decompiler.cs:line 1340
+
+---------------
+Parent file: F:\SteamLibrary\steamapps\common\Counter-Strike Global Offensive\game\csgo\shaders_pc_dir.vpk
+File: shaders\vfx\smoke_volume_pc_50_features.vcs
+Exception: ValveResourceFormat.Utils.UnexpectedMagicException: Only VCS file versions 59 through 70 are supported for variable 'vcsFileVersion': 72 (0x48)
+   at ValveResourceFormat.CompiledShader.VfxProgramData.ThrowIfNotSupported(Int32 vcsFileVersion) in /_/ValveResourceFormat/CompiledShader/VfxProgramData.cs:line 580
+   at ValveResourceFormat.CompiledShader.VfxProgramData.VfxCreateFromResource(Resource resource) in /_/ValveResourceFormat/CompiledShader/VfxProgramData.cs:line 466
+   at ValveResourceFormat.CompiledShader.ShaderCollection.GetShaderCollection(String targetFilename, Package vrfPackage) in /_/ValveResourceFormat/CompiledShader/ShaderCollection.cs:line 77
+   at CLI.Decompiler.ProcessVPKEntries(String parentPath, Package package, IFileLoader fileLoader, String type, Dictionary`2 manifestData) in /_/CLI/Decompiler.cs:line 1316
+

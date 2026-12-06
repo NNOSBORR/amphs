@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "type": "material",
+  "id": "amphs_materials",
+  "name": "amphs materials",
+  "resolution": 1024,
+  "animated": true,
+  "parameters": [
+    {
+      "id": "sky",
+      "label": "Material (0-27)",
+      "min": 0,
+      "max": 27,
+      "default": 0
+    }
+  ]
+}

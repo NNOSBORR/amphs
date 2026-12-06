@@ -1,0 +1,462 @@
+ACCEPTINPUT                                        48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 49 8B F0 48 8B D9 48 8B 0D
+ACTIONABANDONONGOINGMATCH                          40 57 48 83 EC ? 33 FF
+ACTIONACKNOWLEDGEPENALTY                           E9 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? 48 89 5C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 41 8B D9
+ACTIONMATCHMAKING                                  48 89 5C 24 ? 55 57 41 56 48 81 EC ? ? ? ? 48 8B 0D
+ACTIONRECONNECTTOONGOINGMATCH                      48 83 EC ? F6 05 ? ? ? ? ? 74 ? 48 8B 0D
+ADDENTITYIOEVENT                                   48 89 5C 24 18 4C 89 4C 24 20 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20
+ADDNAMETAGENTITY                                   40 55 53 41 56 48 8D AC 24 90 FC FF FF 48 81 EC 70 04 00 00 48 8B DA 4C 8B F1 48 85 C9 75 0E 32
+ADDSTATTRAKENTITY                                  48 8B C4 48 89 58 08 48 89 70 10 57 48 83 EC 50 33 F6 8B FA 48 8B D1
+ALLOCATEATTRIBUTELIST                              40 55 48 83 EC ? 48 83 BA
+APPLYECONCUSTOMIZATION                             48 89 5C 24 ? 57 48 83 EC ? 8B FA 48 8B D9 E8 ? ? ? ? 48 8B CB E8 ? ? ? ? 48 85 C0 74
+APPLYMATERIALVARSFORBATCH                          4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 78
+ATTACHTOWINDOW                                     48 89 5C 24 20 55 48 83 EC 20 48 63 41 30 48 8B EA 33 D2 48 8B D9 85 C0 7E 20 4C 8B C0 8B CA
+AUTOWALLINIT                                       40 53 48 83 EC ? 48 8B D9 48 81 C1 ? ? ? ? E8 ? ? ? ?
+AUTOWALLTRACEPOS                                   40 55 56 41 54 41 55 41 57 48 8B EC
+BUILDBONEMERGEWORK                                 40 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 8D 6C 24 50 80 A1 06 01 00 00 FB 4C 8B F9 80
+BUILDPASSCOMMANDDATA                               89 54 24 10 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 58 FE FF FF 48 81 EC A8 02 00 00
+BUILDTEMPLATEMATERIALFROMFILE                      48 89 54 24 10 55 53 41 55 41 57 48 8D AC 24 18 F9 FF FF 48 81 EC E8 07 00 00 4C 8B FA 48 85 D2
+BULKREGENITERATOR                                  57 48 83 EC 40 0F B6 F9 E8 ? ? ? ? 48 85 C0 0F 84
+C_BASEENTITY_COMPUTEHITBOXSURROUNDINGBOX           48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 41 56 41 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8B FA
+C_BASEENTITY_GETBONEIDBYNAME                       E8 ? ? ? ? 48 8B CF 85 C0 78 ? 44 8B C0
+C_BASEENTITY_GETHITBOXSET                          48 89 5C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 8B DA 48 8B F9 E8 ? ? ? ? 48 8B F0
+C_BASEENTITY_PROCESSINTERPOLATEDLIST               4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 54 41 57 48 83 EC 60 49 C7 43 B0 DA 07 00 00
+C_BASEENTITY_RESTOREDATA                           40 55 53 56 41 54 41 57 48 8D AC 24 20 FF FF FF 48 81 EC E0 01 00 00 48 8B D9 45 8B E1 48 8B 89
+C_BASEENTITY_SAVEDATA                              48 8B C4 55 56 57 41 56 41 57 48 8D A8 E8 FD FF FF 48 81 EC F0 02 00 00 48 83 B9 A0 05 00 00 00
+C_BASEENTITY_STARTPARTICLESYSTEM                   48 89 5C 24 08 55 48 8B EC 48 83 EC 40 E8 ? ? ? ? 48 8D 05 ? ? ? ? 33 DB 48 8D 15
+C_BASEENTITY_UPDATEBODYGROUPCHOICE                 E8 ? ? ? ? 48 8B 9C 24 ? ? ? ? 4C 8B B4 24 ? ? ? ? 48 83 C4
+C_CSWEAPONBASE_GETECONWPNDATA                      40 53 48 83 EC 40 48 8B D9 E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 48 85 C0 75 ? 48 8B 43 10
+C_CSWEAPONBASE_UPDATECOMPOSITEMATERIAL             E8 ? ? ? ? 48 8D 8B ? ? ? ? 48 89 BC 24
+C_CSWEAPONBASE_UPDATECOMPOSITEMATERIALSET          40 55 53 41 57 48 8D AC 24 00 FE ? ?
+C_CSWEAPONBASEGUN_GETINACCURACY                    48 89 5C 24 10 55 56 57 48 81 EC ? ? ? ? 44 0F 29 84 24 80 00 00 00
+C_CSWEAPONBASEGUN_GETSPREAD                        48 83 EC ? 48 63 91 ? ? ? ? 48 8B 81 ? ? ? ? 0F 29 74 24 ? 85 D2
+C_ECONITEMVIEW_GETBASEPLAYERWEAPONVDATA            48 81 EC ? ? ? ? 48 85 C9 75 ? 33 C0 48 81 C4 ? ? ? ? C3 48 89 9C 24
+C_ECONITEMVIEW_GETSTATICDATA                       40 56 48 83 EC ? 48 89 5C 24 ? 48 8B F1 48 8B 1D ? ? ? ? 48 85 DB 75 ? B9 ? ? ? ? 48 89 7C 24 ? E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0 74 ? 48 8D 05 ? ? ? ? 48 89 7B ? B9 ? ? ? ? 48 89 03 E8 ? ? ? ? 48 85 C0 74 ? 48 8B C8 E8 ? ? ? ? 48 8B F8 48 8D 05 ? ? ? ? 48 89 7B ? 48 89 03 EB ? 48 8B DF 48 8B 7C 24 ? 48 89 1D ? ? ? ? 48 8B 4B ? 48 8B 5C 24 ? 48 85 C9 75
+CACHEPARTICLEEFFECT                                4C 8B DC 53 48 81 EC ? ? ? ? F2 0F 10 05
+CALCSPREAD                                         48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 4C 63 EA
+CALCULATEINTERPOLATION                             E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87
+CALCULATEWORLDSPACEBONES                           48 89 4C 24 ? 55 53 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 ? 48 8B 81
+CALCVIEWMODEL                                      40 55 53 56 41 56 41 57 48 8B EC
+CALCVIEWMODELTRANSFORM_V2                          48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 80 48 81 EC 80 01 00 00 48 8B FA
+CALCVIEWMODELVIEW                                  40 53 48 83 EC 60 48 8B 41 08 49 8B D8 8B 48 30 48 C1 E9 0C F6 C1 01 0F 85 48 01 00 00 41 B8 07
+CALCWORLDSPACEBONES                                48 89 4C 24 ? 55 53 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 ? 48 8B 81
+CANIMATABLESCENEOBJECTDESCRENDER                   48 8B C4 53 57 41 54
+CATTRIBUTESTRINGFILL                               E8 ? ? ? ? 41 83 CF 08
+CATTRIBUTESTRINGINIT                               E8 ? ? ? ? 48 8D 05 ? ? ? ? 48 89 7D ? 48 89 45 ? 49 8D 4F
+CBUFFERSTRINGINIT                                  48 89 5C 24 ? 57 48 83 EC ? 8B 41 ? 48 8D 79
+CECONITEMCREATEINSTANCE                            48 83 EC 28 B9 48 00 00 00 E8
+CHANGEMODEL                                        40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24
+CHECKTRANSMIT                                      48 8B C4 4C 89 48 ? 48 89 50 ? 48 89 48 ? 55 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 89 58 ? 48 89 70
+CINPUTPTRGLOBAL                                    4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00 85 C0
+CLEARHUDWEAPONICON                                 E8 ? ? ? ? 8B F8 C6 84 24 ? ? ? ? ?
+CLIENT_DISPATCHSPAWN                               4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00 49 89 5B 08 49 8D 4B
+CLIENTCOMMAND                                      48 8B C4 4C 89 40 18 4C 89 48 20 55 53 57 48 8D 68 A1 48 81 EC C0 00 00 00 33 FF 48 63 DA 48 39
+CLIENTMODECSNORMAL_ONEVENT                         40 53 57 48 81 EC 78 02 00 00 48 8B CA 48 8B FA
+CLIENTPRINT                                        48 85 C9 0F 84 ? ? ? ? 48 89 5C 24 ? 55
+COMPOSITEMATERIALINPUT_ADDTOTAIL                   41 B9 88 02 00 00 8B 57 14 81 E2 FF FF FF 3F 8D 71 01 44 8B C6 FF 15
+COMPUTERANDOMSEED                                  48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
+CONCOMMAND_FIRSTPERSON                             48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 83 7C 24 30 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80
+CONCOMMAND_THIRDPERSON                             48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 40 48 8B 01 FF 90 10 03 00 00 83 7C 24 40 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00
+CONSTRUCTOR                                        48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 30 48 8B F1 48 8B FA B9 ? ? ? ? E8 ? ? ? ? 48 8B D8 48 85 C0 74
+COOLDOWNISPERMANENT                                8B 0D ? ? ? ? 8D 41 ? A9
+CREATEBASETYPECACHE                                E8 ? ? ? ? 41 8B D5 49 8B CD
+CREATEECONITEM                                     48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85
+CREATEENTITYBYCLASSNAME                            4C 8D 05 ? ? ? ? 4C 8B CF BA 03 00 00 00 FF 15 ? ? ? ? EB ? 0F B7 C8 48
+CREATEENTITYBYNAME                                 48 83 EC 48 C6 44 24 30 00
+CREATEINTERFACE                                    4C 8B 0D ? ? ? ? 4C 8B D2 4C 8B D9 4D 85 C9 74 ? 49 8B 41 08
+CREATEINTERFACE                                    4C 8B 0D ? ? ? ? 4C 8B D2 4C 8B D9 4D 85 C9 74 2E 49 8B 41 08 4D 8B C3 4C 2B C0
+CREATEMATERIAL                                     48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 10 01 00 00 48 8B 05 ? ? ? ? 4C 8B F2
+CREATEMOVE                                         48 8B C4 4C 89 40 18 48 89 48 08 55 53 41 54 41 55
+CREATENEWSUBTICKMOVESTEP                           E8 ? ? ? ? 48 8B D0 48 8B CE E8 ? ? ? ? 48 8B C8
+CREATEPARTICLECOLLECTION                           4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 56 41 57 48 81 EC 80 00 00 00 49 C7 43 B0 ? ? 00 00 48 8D 05 ? ? ? ? 49 89 43 A8
+CREATEPARTICLEEFFECT                               48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? F3 0F 10 1D ? ? ? ? 41 8B F8 8B DA 4C 8D 05
+CREATESHAREDOBJECTSUBCLASSECONITEM                 48 83 EC ? B9 ? ? ? ? E8 ? ? ? ? 48 85 C0 74 ? 48 8D 0D ? ? ? ? C7 40
+CREATESOSUBCLASSECONITEM                           48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85
+CREATESTATICSHAPE                                  48 8B C4 48 89 48 08 55 41 54 41 56 48 8D 68 D8 48 81 EC 10 01 00 00 4C 8B 65 50 48 8D 4D 80
+CREATESTRINGTABLE                                  40 53 41 56 48 83 EC 48 4C 8B F2 48 8B D9 48 8B 12 48 85 D2 0F 84 ? ? ? ? 80 79 34 00
+CREATESUBTICKMOVESTEP                              E8 ? ? ? ? 48 8B D0 49 8D 4E ? E8 ? ? ? ? 4C 8B C8 4C 8D 43 ? 49 8B D1 48 8B CE E8 ? ? ? ? 48 8B D8 48 85 C0 0F 84 ? ? ? ? 48 3B 06 0F 83 ? ? ? ? 0F B7 00 66 C7 45 ? ? ? 66 3B 45 ? 74 ? E9 ? ? ? ? 40 80 FF ? 0F 85 ? ? ? ? 41 83 4E
+CREATETRACE                                        48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? ? ? ? ? 4D 8D 71
+CSBASEGUNFIREDATA                                  48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 68 A8 48 81 EC ? ? ? ? 4C 8B 69
+CTAKEDAMAGEINFO                                    48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 45 33 F6 48 C7 41
+CVAR_REGISTERCONCOMMAND                            48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 ? ? ? ? 48 8B D9 65 48
+CVAR_REGISTERCONVAR                                48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00
+CVAR_REVERTFLAGGEDCVARS_ONSVCHEATSCHANGE           40 53 48 83 EC 20 48 8B 41 08 48 8B D9 8B 50 30 48 C1 EA 0C F6 C2 01 0F 85
+DELETEOBJECTFORREAL                                40 53 56 41 54 48 83 EC 50 0F B6 82 9B 00 00 00 45 33 E4 48 8B DA 48 8B F1 F0 FF 8C 81 ? ? ? ?
+DELETESCENEOBJECT                                  48 85 D2 0F 84 ? ? ? ? 48 8B C4 48 89 50
+DESTROYPARTICLE                                    83 FA ? 0F 84 ? ? ? ? 41 54
+DISABLEPVSACCESSOR                                 48 8D 0D ? ? ? ? 33 D2 FF 50
+DISPATCHEFFECT                                     48 89 5C 24 ? 57 48 83 EC ? 48 8B F9 48 8B DA 48 8D 4C 24
+DISPATCHEVENT                                      48 89 54 24 10 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC E8 00 00 00 48 8B 3A 4C 8B E2 4C 8B E9 48 8D
+DISPATCHPARTICLEEFFECT                             48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 4C 89 74 24 20 55 48 8D 6C 24 D1
+DISPATCHSPAWN                                      48 89 5C 24 ? 57 48 83 EC ? 48 8B DA 48 8B F9 48 85 C9 0F 84 ? ? ? ? 48 85 D2
+DISPATCHSPAWN_CALLER                               4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00
+DISPATCHUPDATEONREMOVE                             48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8B EC 48 83 EC 60 48 8D B9 80 00 00 00 45 33 FF 4D 8B F0
+DRAWAGGEREGATEOBJECT                               48 8B C4 4C 89 48 20 4C 89 40 ? 48 89 50 ? 55 53 41 57 48 8D A8
+DRAWAGGREGATESCENEOBJECTARRAY                      48 8B C4 48 89 50 ? 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70
+DRAWCROSSHAIR                                      48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 85
+DRAWLEGS                                           40 55 53 56 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? F2 0F 10 42
+DRAWLIGHTSCENE                                     ? ? ? ? F2 0F 10 42 ? F2 0F 11 41 ? 8B 42 ? 89 41 ? F2 0F 10 42 ? F2 0F 11 41 ? 8B 42 ? 89 41 ? 8B 42 ? 89 41 ? 8B 42
+DRAWOBJECT_LEGACY                                  48 8B C4 53 57 41 54 48 81 EC D0 00 00 00 49 63 F9 49
+DRAWOVERHEAD                                       40 53 48 83 EC ? 48 8B D9 83 FA ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 10
+DRAWSCOPEOVERLAY                                   48 8B C4 53 57 48 83 EC ? 48 8B FA
+DRAWSKYBOXARRAY                                    45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49 8D AB 58 FC FF FF 48 81 EC 98 04 00 00
+DRAWSKYBOXARRAY                                    45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
+DRAWSMOKEVERTEX                                    48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? 48 8B 9C 24 ? ? ? ? 4D 8B F8
+DRAWTEAMINTRO                                      48 83 EC ? ? ? ? ? 44 38 89
+DRAWVIEWPUNCH2                                     48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 49 8B E9 49 8B F8
+EMITPANORAMASOUND                                  40 53 48 81 EC ? ? ? ? ? ? ? 48 8B 05
+EMITSOUNDBYHANDLE                                  40 53 48 83 EC 30 4C 89 4C 24 20 48 8B D9 45 8B C8 4C 8B C2 48 8B D1 48 8D 0D ?? ?? ?? ?? E8
+EMITSOUNDFILTER                                    40 53 48 83 EC ? 4C 89 4C 24 ? 48 8B D9 45 8B C8
+EMITSOUNDPARAMS                                    48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 48 8B EC 48 81 EC ? ? ? ? 33 C0
+ENDTOUCH                                           40 53 41 55 48 83 EC ? 83 BA
+ENGINE_DISCONNECT_MAIN                             48 89 5C 24 20 55 57 41 54 48 8B EC 48 83 EC 70 45 33 E4 48 C7 05
+ENGINE_GETLEVELNAME                                48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? 48 83 EC
+ENGINE_GETLEVELNAMESHORT                           48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? B8
+ENGINE_HLTVCLIENT_EXECUTESTRINGCOMMAND             40 53 56 48 81 EC 48 07 00 00 48 8B F1 48 8B DA 48 8B 4A 48 48 83 E1 FC 48 83 79 18 0F 76 03 48
+ENGINE_HOSTSTATEMGR_QUEUENEWREQUEST                48 89 6C 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B EA 48 8B F9 8B 0D ? ? ? ? BA 02 00 00
+ENGINE_ISCONNECTED                                 48 8B 05 ? ? ? ? 48 85 C0 74 ? 83 B8 ? ? ? ? ? 0F 9D C0
+ENGINE_LOADGAMEINFO                                40 55 56 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1 C7 44 24 40 00 00 00 00 48 8B CA 48
+ENGINE_MOUNTADDON                                  48 85 D2 0F 84 DA 0A 00 00 48 8B C4 44 88 40 18 55 57 41 54 41 57 48 8D A8 C8 FC FF FF 48 81 EC
+ENGINE_NETTIMEOUTDISCONNECT                        40 53 55 56 57 41 56 48 81 EC 80 00 00 00 0F 29 74 24 70 49 8B F8
+ENGINE_NETWORKGAMECLIENT_CONNECT                   48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 44 89 81 3C 02 00 00 49 8B E9 44 8B
+ENGINE_NETWORKGAMECLIENT_SETSIGNONSTATE            44 89 44 24 18 89 54 24 10 55 53 56 57 41 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC D0 00 00 00 8B
+ENGINE_REGISTERCONCOMMAND                          48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15
+ENGINE_REGISTERCONVAR                              48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00
+EQUIPITEMINLOADOUT                                 48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 89 54 24 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 0F B7 FA
+EXECUTESTRINGCOMMAND                               40 53 56 48 81 EC 48 07 00 00 48 8B F1 48 8B DA 48 8B 4A 48 48 83 E1 FC 48 83 79 18 0F 76 03 48
+EXECUTESTRINGCOMMAND                               40 55 53 56 48 8D AC 24 50 FA FF FF 48 81 EC B0 06 00 00 48 8B D9 48 8B F2 48 8B 4A 48
+FINDENTITYBYCLASSNAME                              48 83 EC 68 45 33 C9
+FINDENTITYBYNAME                                   48 81 EC 88 ? ? ? 4D 85 C0
+FINDHUDELEMENT                                     48 8D 15 ? ? ? ? 45 33 C0 B9 ? ? ? ? FF 15 ? ? ? ? EB ? 48 8B 15
+FINDORCREATESTATICCOMBODATA_CACHEGATE              48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 57 48 83 EC 60 80 39 00 45 8B D9
+FINDPARAMETER                                      48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8B 59 20 48
+FINDPARTICLESYSTEM                                 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 81 EC 40 01 00 00 48 8D 05 ? ? ? ? 48 C7 44 24 28 ? ? 00 00 48 89 44 24 20
+FINDSOCACHE                                        48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A
+FINDUSEENTITY                                      4C 89 44 24 ? F3 0F 11 4C 24 ? 55 53 56
+FIREOUTPUTINTERNAL                                 4C 89 4C 24 ? 48 89 4C 24 ? 53 56
+FIRSTPERSONLEGS                                    40 55 53 56 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? F2 0F 10 42
+FLASHOVERLAY                                       85 D2 0F 88 ? ? ? ? 48 89 4C 24
+FORCEBUTTONSDOWN                                   40 53 57 41 56 48 81 EC ? ? ? ? 48 83 79
+FORCEDEMORECORDINGFULLUPDATEAFTERNEXTDELTAPACKET   48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 1D ? ? ? ? 48 8B FA 48 8B F1 48 85 DB
+FRAMESTAGENOTIFY                                   48 89 5C 24 ? 48 89 6C 24 ? 57 48 83 EC ? 48 8B F9 33 ED
+FRAMEUPDATE                                        48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 C8 EB FF FF B8 38 15 00 00
+FRAMEUPDATE                                        48 8B C4 88 50 10 48 89 48 08 55 53 41 54 41 55 48 8D 68 A1 48 81 EC 98 00 00 00
+FX_FIREBULLETS                                     48 8B C4 4C 89 48 20 48 89 50 10 55 53 57 41 54 41 55 48 8D A8 58 FB FF FF 48 81 EC A0 05 00 00
+GAMEEVENTMANAGER_ADDLISTENER                       48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 20 41 0F B6 E9 48 8D 99 E0 00 00 00 49 8B F0
+GAMEEVENTMANAGER_UNSERIALIZEEVENT                  48 8B C4 48 89 50 10 55 41 54 41 55 41 56 48 8D 68 D8 48 81 EC 08 01 00 00 48 89 58 D8 4C 8D B1
+GAMESYSTEM_THINK_CHECKSTEAMBAN                     41 54 48 81 EC ? ? ? ? BA ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 48 85 C0
+GENERATEDIRECTCHALLENGECODE                        48 83 EC ? E8 ? ? ? ? 48 8B 05
+GENERATEPRIMITIVES                                 48 8B C4 4C 89 48 ? 4C 89 40 ? 48 89 50 ? 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70
+GET                                                E8 ? ? ? ? 48 8B D8 E8 ? ? ? ? 8B 70
+GETABSORIGIN                                       F8 ? 75 ? E8 ? ? ? ? F3
+GETATTRIBUTEDEFBYNAME                              48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 60 48 8D 05
+GETATTRIBUTEDEFINITIONBYNAME                       48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 60 48 8D 05
+GETATTRIBUTEDEFINITIONINTERFACE                    E8 ? ? ? ? 48 85 C0 74 ? E8 ? ? ? ? 0F B7 14 3B 48 8B C8 E8 ? ? ? ? 0F B6 48
+GETBASEENTITY                                      4C 8D 49 ? 81 FA
+GETBOMBSITEACENTER                                 54 24 ? E8 ? ? ? ? EB 0A
+GETBOMBSITEBCENTER                                 EB 0A 48 8D 54 24 ? E8 ? ? ? ? F2
+GETBONEPOSITIONBYNAME                              40 53 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA 48 8B 01 FF 50 ? 48 8B C8
+GETCHATOBJECT                                      E8 ? ? ? ? 48 8B E8 48 85 C0 0F 84 ? ? ? ? 4C 8D 05
+GETCLIENTSYSTEM                                    E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 8B D8 85 C0 74 33
+GETCONTROLLERCMD                                   40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C
+GETCOOLDOWNREASON                                  8B 05 ? ? ? ? 48 8D 15 ? ? ? ? FF C8
+GETCOOLDOWNSECONDSREMAINING                        48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? A8 ? 74 ? 48 8D 4C 24
+GETCOOLDOWNTYPE                                    8B 15 ? ? ? ? 8D 42 ? 83 F8
+GETCSWEAPONDATAFROMKEY                             48 89 5C 24 ? 57 48 83 EC ? 33 FF 4C 8B CA 8B D9
+GETCUSERCMDARRAY                                   48 89 4C 24 ? 41 56 41 57
+GETCUSERCMDBYSEQUENCENUMBER                        40 53 48 83 EC ? 8B DA E8 ? ? ? ? 4C 8B C0
+GETCUSERCMDTICK                                    48 83 EC ? 4C 8B 0D ? ? ? ? 4C 8B DA
+GETCUSTOMPAINTKITINDEX                             48 89 5C 24 ? 57 48 83 EC ? 8B 15 ? ? ? ? 48 8B F9 65 48 8B 04 25 ? ? ? ? B9 ? ? ? ? 48 8B 04 D0 8B 04 01 39 05 ? ? ? ? 0F 8F ? ? ? ? E8 ? ? ? ? 8B 58 ? 39 1D ? ? ? ? 74 ? E8 ? ? ? ? 48 8B 15 ? ? ? ? 48 8B C8 E8 ? ? ? ? 48 89 05 ? ? ? ? 89 1D ? ? ? ? EB ? 48 8B 05 ? ? ? ? 48 85 C0 74
+GETDIRECTCHALLENGECODE                             48 83 EC ? F7 05
+GETDIRECTCHALLENGECODEFORCLAN                      48 81 EC ? ? ? ? 85 D2
+GETECONITEMSYSTEM                                  48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 ? ? ? ? 48 89 5C 24
+GETENTITYBYINDEX                                   4C 8D 49 ? 81 FA
+GETENTITYHANDLE                                    48 85 C9 74 32 48 8B 49 10 48 85 C9 74 29 44 8B 41 10 BA
+GETEYEANGLES                                       48 89 5C 24 ? 57 48 81 EC ? ? ? ? 48 8B F9 48 8B DA 48 8B 89 ? ? ? ? 48 85 C9
+GETFREECLIENT                                      48 89 54 24 ? 53 56 57 41 56 48 83 EC
+GETGAMEMODENAME                                    48 83 EC ? 48 8B 0D ? ? ? ? ? ? ? FF 90 ? ? ? ? 48 85 C0 74 ? 48 8B 0D ? ? ? ? ? ? ? 4C 8B 42
+GETHITGROUP                                        40 53 48 83 EC 20 48 83 79 10 00 48 8B D9 74 16 E8 ?? ?? ?? ?? 84 C0 75 0D 48 8B 43 10 8B 40 38
+GETINACCURACY                                      48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44    ; C_CSWeaponBaseGun 14169=0x1807CE850 vtable idx 411 (off 0xCD8=3288, o offset que a CSBaseGunFire usa). ABI float(this,float*outMove,float*outAir)
+GETINT64                                           48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 01 41 8B F0
+GETITEMINLOADOUT                                   40 55 48 83 EC ? 49 63 E8
+GETITEMVIEWBYID                                    48 89 54 24 ? 53 48 83 EC ? 48 8B D9 48 85 D2 75 ? 33 C0 48 83 C4 ? 5B C3 48 83 C1 38 48 8D
+GETLEVELNAME                                       48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D ? ? ? ? ? 48 83 C4 28 C3 48 8B ? ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B 89 10 02 00 00 48 8D ? ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 28 C3 48 8D ? ? ? ? ? 48 83 C4 28 C3
+GETLEVELNAMESHORT                                  48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D ? ? ? ? ? 48 83 C4 28 C3 48 8B ? ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B 89 18 02 00 00 48 8D ? ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 28 C3 48 8D ? ? ? ? ? 48 83 C4 28 C3
+GETLOCALCONTROLLERBYID                             48 83 EC 28 83 F9 FF 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 08 48 63 C1 4C 8D 05
+GETLOCALPAWN                                       48 83 EC ? 83 F9 ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? ? ? ? FF 90 ? ? ? ? ? ? 48 63 C1 4C 8D 05
+GETLOCALPLAYERCONTROLLER                           E8 ? ? ? ? 48 8B E8 48 85 C0 74 ? 33 DB 39 1D
+GETMAPBSPNAME                                      48 8B 0D ? ? ? ? ? ? ? 48 FF A0 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? 48 89 5C 24 ? 57
+GETMAPNAME                                         48 83 EC ? 48 8B 0D ? ? ? ? ? ? ? FF 90 ? ? ? ? 48 8B C8 48 83 C4
+GETMATRIXFORVIEW                                   40 53 48 83 EC 60 0F 29 74 24 50 0F 57 DB F3 0F 10 ? ? ? ? ? 49 8B D8
+GETMODE                                            48 89 5C 24 18 57 48 83 EC 30 8B 02 48 8B D9 39 05 ? ? ? ? 48 8B 0D ? ? ? ? 48 89 74 24
+GETNAME                                            8B 41 14 0F BA E0 1E 73 05 48 8D 41 18 C3
+GETPLAYERCONTROLLER                                48 83 EC 38 8B 02 4C 8D 44 24 20
+GETPLAYERINTERP                                    40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1
+GETPLAYERMODEL                                     48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B CA FF 15 ? ? ? ? 48 8B 1D ? ? ? ? 33 C9 48 8B F0 33 FF 8B 5B ? 0F 1F 80 ? ? ? ? 3B CB 74 ? 8B CF E8 ? ? ? ? 48 85 C0 74 ? 8B 88 ? ? ? ? C1 E9 ? F6 C1 ? 74 ? 48 63 C7 EB ? 48 8B C8 E8 ? ? ? ? 48 3B C6 74 ? 8D 4F ? 8B F9 EB ? BF ? ? ? ? 8B CF E8 ? ? ? ? 48 8B D8 48 85 C0 74 ? 48 8B C8 E8 ? ? ? ? 48 85 C0 48 0F 45 D8 48 8B CB E8 ? ? ? ? 0F B7 D8 E8 ? ? ? ? 8B D3 45 33 C0 48 8B C8 E8 ? ? ? ? 48 8B D8
+GETPLAYERTEAMNAME                                  48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B CA 48 8B EA
+GETREMOVEDAIMPUNCH                                 F2 0F 10 44 24 ? F2 0F 11 84 24 ? ? ? ? FF 15
+GETREMOVEDAIMPUNCH_E8                              E8 ? ? ? ? 4C 8B C0 48 8D 55 ? 48 8B CB E8 ? ? ? ? 48 8D 0D
+GETRESOURCEVIEW                                    48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 48 89 4C 24 ? 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 33 FF 4D 0F BE F8 89 7D ? 45 0F B6 E1 4C 8B 2D
+GETROTATINGOFFICIALMAPGROUPCURRENTSTATE            48 81 EC ? ? ? ? 48 8B CA 48 8D 15
+GETSCREENASPECTRATIO                               48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8D 0D
+GETSERVERNAME                                      40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 48 85 C9 74 ? E8 ? ? ? ? 48 85 C0
+GETSPAWNGROUPS                                     40 56 48 83 EC ? 48 89 5C 24 ? 48 8D B1
+GETSTRING                                          48 83 EC 38 8B 02 48 83 C1 58 89 44 24 20 8B 42 04 89 44 24 24 48 8B 42 08 48 8D 54 24 20 48 89 44 24 28 E8 ? ? ? ? 48 83 C4 38 C3 CC CC CC 33 C9
+GETSURFACEDATA                                     E8 ? ? ? ? 80 78 18 00
+GETTICKBASE                                        E8 ? ? ? ? EB ? 48 8B 05 ? ? ? ? 8B 40
+GETTOURNAMENTSTAGECOUNT                            40 53 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 0F 44 1D ? ? ? ? 8B C3 48 83 C4 ? 5B C3 40 53
+GETTOURNAMENTSTAGENAMEBYINDEX                      40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 54 D8 ? 8B 42 ? C1 E8 ? A8 ? 74 ? 48 8B 42 ? 48 83 E0 ? 48 83 78 ? ? 76 ? ? ? ? 48 83 C4 ? 5B C3 48 8D 05 ? ? ? ? 48 83 C4 ? 5B C3 ? ? ? ? 40 53
+GETTOURNAMENTTEAMCOUNT                             40 53 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 0F 44 1D ? ? ? ? 8B C3 48 83 C4 ? 5B C3 48 89 5C 24
+GETTOURNAMENTTEAMFLAGBYID                          48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? ? ? A8
+GETTOURNAMENTTEAMFLAGBYINDEX                       40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 54 D8 ? 8B 42 ? ? ? A8
+GETTOURNAMENTTEAMNAMEBYID                          48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? C1 E8
+GETTOURNAMENTTEAMNAMEBYINDEX                       40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 54 D8 ? 8B 42 ? C1 E8 ? A8 ? 74 ? 48 8B 42 ? 48 83 E0 ? 48 83 78 ? ? 76 ? ? ? ? 48 83 C4 ? 5B C3 48 8D 05 ? ? ? ? 48 83 C4 ? 5B C3 ? ? ? ? 48 89 5C 24
+GETTOURNAMENTTEAMTAGBYID                           48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 74
+GETTOURNAMENTTEAMTAGBYINDEX                        40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 44 D8
+GETTRANSFORMSFORHITBOXLIST                         48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0 00 00 00 49 63 30 4D 8B E0 48 8B EA 48 8B D9 85
+GETUSERCMDMANAGER                                  41 56 41 57 48 83 EC ? 48 8D 54 24
+GETVERTEXSHADERINPUTSIGNATURE                      48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 F6 41 0B 01 4C 8B
+GETVIEWANGLES                                      4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3
+GETVIEWMODELOFFSETS                                40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D 8B F8 4C 8B F2 48 8B F1 E8
+GETWEAPONINACCURACYRECOVERYTIME                    E8 ? ? ? ? F3 0F 10 B7 ? ? ? ? F3 0F 5E F8
+GETWORLDFOVRESOLVER                                40 53 48 83 EC 50 48 8B D9 E8 ? ? ? ? 48 85 C0 74 ? 48 8B C8 48 83 C4 50 5B E9
+GIVENAMEDITEM                                      48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 44 89 44 24
+GLOBALLIGHTUPDATESTATE                             40 57 48 81 EC C0 00 00 00 48 8B F9 BA FF FF FF FF 48 8D 0D ? ? ? ? E8
+GLOVEAPPLY_PERTICK                                 40 55 56 57 48 8D AC 24 30 FD FF FF 48 81 EC D0 03 00 00 48 8B B9 A8 00 00 00
+GLOWOBJECTMANAGER_GETINSTANCE                      48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 8B 41 38 C3
+GRAVITYTOUCH                                       48 89 5C 24 ? 57 48 83 EC ? 48 8B 02 48 8B F9 48 8B CA 48 8B DA FF 90 ? ? ? ? 84 C0 74 ? F3 0F 10 8F
+HANDLEBULLETPENETRATION_V2                         48 8B C4 44 89 48 ? 48 89 50 ? 48 89 48 ? 55 57
+HANDLEENTITYLIST                                   E8 ? ? ? ? 84 C0 74 ? 48 63 03
+HANDLETEAMINTRO                                    48 83 EC ? ? ? ? ? 44 38 89
+HASONGOINGMATCH                                    0F B6 05 ? ? ? ? 24
+HOST_FILTERTIME                                    48 89 5C 24 10 48 89 74 24 18 48 89 4C 24 08 57 48 81 EC A0 00 00 00 48 8B BC 24 D0 00 00 00
+HOST_SAY                                           44 89 4C 24 ? 44 88 44 24
+HOSTSTATEREQUEST                                   48 89 74 24 ? 57 48 83 EC ? 33 F6 48 8B FA 48 39 35
+HOSTSTATEREQUEST_START                             40 53 48 83 EC 40 8B 01 48 8B D9 C6 41 18 01 83 F8 02 74 07 83 F8 04 75 21 EB 0D 8B 49 20 83 E9 06 74 17 83 F9 01 74 12
+HUDCHAT_ONSAYTEXT2                                 48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 F3 FF FF 48 81 EC 90 0D 00 00 81 A5 DC 0C 00 00 FF FF 0F FF 33 F6 8B 5A 6C 48 8B
+HUDCHATPRINTF                                      E8 ? ? ? ? 49 8B 4E 20 BA ? ? ? ?
+INFOFORRESOURCETYPECCOMPOSITEMATERIAL_TYPEMANAGER  40 55 41 56 48 83 EC 68 48 8B EA 83 F9 06 0F 87 B4 02 00 00
+INIT                                               40 55 53 57 41 54 41 55 41 57 48 8D AC 24 98 FC FF FF 48 81 EC 68 04 00 00 4C 8B E9
+INIT                                               40 53 48 83 EC ? 48 8B 01 48 8B D9 FF 50 ? 48 8B 03
+INITALLSYSTEMS_PFIRST                              48 8B 1D ? ? ? ? 48 85 DB 0F 84 ? ? ? ? BD
+INITFILTER                                         48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24 C9 C7 41 ?
+INITGFXOBJECTS                                     40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 08 FE FF FF 48 81 EC F8 02 00 00
+INITPLAYERMOVEMENTTRACEFILTER                      48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF C7 41 ?
+INITTRACEINFO                                      40 55 41 55 41 57 48 83 EC
+INPUTTESTACTIVATOR                                 48 89 5C 24 ? 57 48 83 EC ? 4C 8B 02
+INPUTTRIGGERFORACTIVATEDPLAYER                     48 89 5C 24 18 56 48 83 EC 20 48 8B 1A
+INSECUREEMITTER                                    48 89 5C 24 20 56 48 83 EC 20 48 8B D9 48 89 6C 24 30 48 8B E9 48 8B 0D ? ? ? ? 48 8B 01
+INSTALLSCHEMABINDINGS                              40 53 48 83 EC 20 48 8B DA 48 8B D1 48 8D 0D ? ? ? ? E8 ? ? ? ? 85 C0 74 08 32 C0
+ISDEMOORHLTV                                       48 83 EC ? 48 8B 0D ? ? ? ? ? ? ? FF 90 ? ? ? ? 84 C0 75 ? 38 05
+ISHEARINGCLIENT                                    40 53 48 83 EC ? 48 8B D9 3B 51
+ISINGAME                                           48 8B 05 ? ? ? ? 48 85 C0 74 ? 80 B8 ? ? ? ? 00 75 ? 83 B8 ? ? ? ? ? 7C
+ISLATCHED                                          0F B6 81 ? ? ? ? C3 ? ? ? ? ? ? ? ? 48 83 EC ? 33 C9
+ISLOCALPLAYERWATCHINGOWNDEMO                       48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 0D
+ISOVERWATCH                                        48 83 EC ? E8 ? ? ? ? 0F B6 40 ? 48 83 C4 ? C3
+ITEMSERVICES_CANACQUIRE                            44 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 55 41 56 41 57 48 8B EC
+KILLFEEDBACKEMITTER                                48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8B EC 48 81 EC 80 00 00 00 44 8B
+LEVELINIT                                          40 55 56 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48
+LEVELSHUTDOWN                                      48 83 EC ? 48 8B 0D ? ? ? ? 48 8D 15
+LOADKEYVALUES                                      E8 ? ? ? ? 8B 4C 24 34 0F B6 D8
+LOADKV3                                            48 89 5C 24 08 57 48 83 EC 70 4C 8B D1 48 C7 C0 FF FF FF FF 48 FF C0 41 80 3C 00 00 75 F6
+LOADSHADERSANDSETUPMODES                           44 89 44 24 18 48 89 54 24 10 53 55 56 41 55 48 81 EC 88 00 00 00 4C 8B E9 48 C7 44 24 60
+LOOKUPBONE                                         E8 ? ? ? ? 48 8B 8D ? ? ? ? B3
+LOOPDESTROYALLSYSTEMS_S_GAMESYSTEMS                8B 05 ? ? ? ? 83 E8 ? 48 63 F8 0F 88
+LOOPPOSTINITALLSYSTEMS_PEVENTDISPATCHER            48 39 1D ? ? ? ? 74 ? 39 05
+MANAGEGLOWSCENEOBJECT                              E8 ? ? ? ? 48 8B 4F ? 0F 28 7C
+MARKINTERPLATCHFLAGSDIRTY                          40 53 56 57 48 83 EC ? 80 3D ? ? ? ? 00
+MATCHFOUNDHANDLER                                  48 85 D2 0F 84 ? ? ? ? 48 8B C4 55 53 56 57 48 8D A8
+MODERNSUBTICKJUMPCHECK                             48 89 5C 24 10 48 89 6C 24 18 57 48 83 EC 40 48 8B EA 48 8B D9 48 8B 49 08 BA 02 00 00 00 E8 ? ? ? ? 48 8B 7B 08 48 83 7F 38 00
+MODULATIONUPDATE                                   48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ? ? ? ? 84 C0 0F 84
+NETSYSTEM_CNETCHAN_PROCESSMESSAGES                 48 8B C4 53 57 41 54 41 56 48 81 EC A8 00 00 00 48 89 70 D0 45 33 E4 4C 89 68 C8 48 8B D9 48 89
+NETSYSTEM_CNETCHAN_SENDNETMESSAGE                  48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 F8 73 00 00 4C 8B F2
+NETWORKSTATECHANGED                                4C 8B C2 48 8B D1 48 8B 09
+NOCLIPONCHANGE                                     48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 48 8B EC 48 83 EC 30 48 8D 05
+NOSPREAD1                                          48 89 5C 24 08 57 48 81 EC F0 00
+ONADDENTITY                                        48 89 74 24 ? 57 48 83 EC ? 41 B9 ? ? ? ? 41 8B C0 41 23 C1 48 8B F2 41 83 F8 ? 48 8B F9 44 0F 45 C8 41 81 F9 ? ? ? ? 73 ? FF 81
+ONBODYGROUPCHOICECHANGED                           48 83 EC 58 83 F9 01 0F 85 BD 01 00 00 48 89 5C 24 60 48 8D 05 ? ? ? ? 48 8B 1D ? ? ? ?
+ONGLOWTYPECHANGED                                  48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 05 ? ? ? ? 48 8B D9 F3 0F 10 41 4C
+ONPOSTDATAUPDATE                                   48 89 5C 24 08 48 89 74 24 18 55 57 41 56 48 8B EC 48 83 EC 50 45 8B F1 48 8B FA 48 8B F1 45 85
+ONREMOVEENTITY                                     48 89 74 24 ? 57 48 83 EC ? 41 B9 ? ? ? ? 41 8B C0 41 23 C1 48 8B F2 41 83 F8 ? 48 8B F9 44 0F 45 C8 41 81 F9 ? ? ? ? 73 ? FF 89
+ONSKELETONMODELCHANGED                             49 8B 00 48 89 81 B8 00 00 00 C6 81 B0 00 00 00 01 C3
+ONVOTERESULT                                       48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 81 EC 90 01 00 00 65 48 8B 04 25 58 00 00 00 49 8B E8 44 8B 15 ? ? ? ? 8B FA
+OVERRIDEVIEW                                       40 57 48 83 EC ? 48 8B FA E8 ? ? ? ? BA
+PANIMATIONSYSTEMUTILS                              48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 83 EC 28 48 8B CA 48 8D 15
+PANORAMAEVENT                                      40 56 57 41 57 48 83 EC ? 48 8B 3D ? ? ? ? 4D 85 C0
+PARSESUBTICKDURATION                               40 55 48 8D AC 24 70 FD FF FF 48 81 EC 90 03 00 00 F2 0F 10 05 ? ? ? ? 48 8D 05
+PARSESUBTICKFRACTION                               40 55 48 8D AC 24 40 FE FF FF 48 81 EC C0 02 00 00 F2 0F 10 05 ? ? ? ? 48 8D 05
+PARTICLECOLLECTION                                 48 89 5C 24 ? 57 48 83 EC ? 0F 28 05
+PBUILDNUMBER                                       89 05 ? ? ? ? 48 8D 0D ? ? ? ? FF 15 ? ? ? ? 48 8B 0D
+PCLIENTMODE                                        48 8D 0D ? ? ? ? 48 69 C0 ? ? ? ? 48 03 C1 C3 CC CC
+PCSGOINPUT                                         48 8B 0D ? ? ? ? 4C 8B C6 8B 10 E8
+PCVAR                                              48 83 EC ? ? 8B ? ? ? ? ? 48 8D 54 ? ? 4C
+PCVAR                                              48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC E9
+PENTITYLIST                                        48 89 0D ? ? ? ? E9 ? ? ? ? CC
+PENTITYSYSTEM                                      48 89 ? ? ? ? ? 4C 63 ? ? ? ? ? 44 3B ? ? ? ? ? 0F
+PERFORMBATCHEDINVALIDATEPHYSICSRECURSIVE           40 57 48 81 EC 90 00 00 00 84 C9 74 4D BF 01 00 00 00 F0 0F C1 3D ? ? ? ? FF C7 83 FF 01 0F 85 63 05 00 00 48 8D 0D ? ? ? ? 48 8D 15
+PGAMEENTITYSYSTEM                                  48 8B 1D ? ? ? ? 48 89 1D ? ? ? ?
+PGAMERULES                                         48 8B 1D ? ? ? ? 48 8D 54 24 ? 0F 28 D0 48 8D 4C 24 ?
+PGAMETRACEMANAGER                                  48 8B 0D ? ? ? ? 48 8B D0 C7 44 24 ? 04 00 00 00 48 C7 44 24 ? 01 30 1C 00
+PGETBBOX                                           48 8B 0D ? ? ? ? 48 85 C9 74 ? ? ? ? 48 FF A0 ? ? ? ? 48 8D 05
+PGLOBALVARIABLES                                   48 89 15 ? ? ? ? 48 89 42
+PGLOWMANAGER                                       48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 8B 41
+PHUDPANEL                                          48 89 35 ? ? ? ? E8 ? ? ? ? 48 85
+PHYSICSRUNTHINK_CTRL                               48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? 48 8B F9 FF 90
+PHYSICSRUNTHINK_PAWN                               48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 8B 81 ? ? ? ? 48 8B F9
+PINPUTSYSTEM                                       48 89 05 ? ? ? ? 33 C0
+PINPUTSYSTEMSVC                                    48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 40 53 48 83 EC 20 33 DB
+PLAT_FLOATTIME                                     48 83 EC 28 48 83 3D ? ? ? ? 00 75 05 E8 ? ? ? ? 48 8D 4C 24 30 FF 15 ? ? ? ? 48 8B 4C 24 30 48 8B 05 ? ? ? ? 48 3B C8 73 05 48 8B C8 EB 07 48 89 0D ? ? ? ? 48 2B 0D ? ? ? ? 0F 57 C0 78 12
+PLAT_GETTIME                                       48 83 EC 28 48 8D 4C 24 30 E8 ? ? ? ? 48 8B 44 24 30 48 83 C4 28 C3
+PLAT_MSTIME                                        40 53 48 83 EC 20 48 8B 1D ? ? ? ? 48 85 DB 75 0C E8 ? ? ? ? 48 8B 1D ? ? ? ? 48 8D 4C 24 30 FF 15 ? ? ? ? 48 8B 44 24 30 48 8B 0D ? ? ? ? 48 3B C1 73 05 48 8B C1 EB 07 48 89 05 ? ? ? ? 48 2B 05 ? ? ? ? 33 D2 48 F7 F3 48 8B C8 48 69 C2 E8 03 00 00 69 C9 E8 03 00 00
+PLAYVSND                                           48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 48 8D 6C 24 ? 48 81 EC ? ? ? ? 33 F6 C7 45 ? ? ? ? ? 4C 8B C1
+PLAYVSOUND                                         48 8B C4 48 89 58 08 57 48 81 EC ? ? ? ? 33 FF 48 8B D9
+PLAYVSOUND_CLIENT                                  48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 48 8D 6C 24 ? 48 81 EC ? ? ? ? 33 FF
+PLOCALPLAYERCONTROLLER                             48 8B 05 ? ? ? ? 41 89 BE
+PMAINMENUPANEL                                     EC ? 48 8B 05 ? ? ? ? 48 8D 15 ? ? ? ? 48
+PNETWORKGAMECLIENT                                 48 89 3D ? ? ? ? FF 87
+PNETWORKSYSTEM                                     48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 83 EC 28 BA FF FF FF
+POSTDATAUPDATE                                     48 8B C4 4C 89 40 18 89 50 10 55 57 48 8D A8 68 FE FF FF 48 81 EC 88 02 00 00 48 89 70 E0 48 8B
+POSTEVENTABSTRACT                                  48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 F1 48 81 EC A0 00 00 00 4C 8B 65 67 4C 8B F1
+POSTPROCESSQUERY                                   48 89 5C 24 08 66 41 0F 6E C8 48 8D 1D ? ? ? ? 66 0F 70 C9 00 4C 8B DA 4C 8B D1 0F 1F 40 00 45 33 C0 49 8B C2
+PPARTICLEMANAGER                                   48 8B 0D ? ? ? ? 41 B8 ? ? ? ? F3 0F 11 74 24 ? 48 C7 44 24 ? ? ? ? ?
+PPREDICTION                                        48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 40 53 56 41 54
+PPVSMANAGER                                        48 8D 0D ? ? ? ? 33 D2 FF 50
+PREPARESCENEMATERIAL                               48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 ? 48 8B F2 48 63 79 ? 48 C1 E7 06
+PROCESSCONVAR                                      48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 54 41 55 41 56 41 57 48 8D AC 24 40 F3 FF FF 48 81 EC C0 0D 00 00
+PROCESSIMPACTS                                     48 8B C4 53 56 41 55
+PROCESSMESSAGES                                    48 8B C4 53 57 41 54 41 56 48 81 EC A8 00 00 00 48 89 70 D0 45 33 E4 4C 89 68 C8 48 8B D9 48 89
+PROCESSMOVEMENT                                    E8 ? ? ? ? 48 8B 06 48 8B CE FF 90 ? ? ? ? 48 85 DB
+PROCESSSERVERINFO                                  48 89 5C 24 08 57 48 83 EC 30 48 8B FA 48 8B D9 8B 0D ? ? ? ? BA 02 00 00 00 FF 15
+PROCESSSERVERINFO                                  48 89 5C 24 20 55 56 57 41 54 41 56 48 8D AC 24 10 FE FF FF 48 81 EC F0 02 00 00
+PROCESSSUBTICKINPUT                                89 54 24 10 48 89 4C 24 08 53 56 57 48 83 EC 70
+PROCESSTICK                                        48 89 5C 24 20 55 57 41 57 48 81 EC F0 00 00 00 8B 7A 50 45 33 FF 44 38 3D ? ? ? ? 48 8B EA
+PROCESSUSERCMDS                                    48 8B C4 44 88 48 20 44 89 40 18 48 89 50 10 53
+PROTOBUFADDTOREPEATEDPTRELEMENT                    48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01
+PSCENESYSTEM                                       48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 8D 0D ? ? ? ? E9
+PSCHEMASYSTEM                                      48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74
+PSENSITIVITY                                       48 8D 0D ? ? ? ? 66 0F 6E CD
+PSOUNDCHANNELS                                     8B 3D ? ? ? ? 48 89 58
+PUIENGINE                                          48 89 78 ? 48 89 0D ? ? ? ?
+PVIEWMATRIX                                        48 8D 0D ? ? ? ? 48 C1 E0 06
+PVIEWRENDER                                        48 89 05 ? ? ? ? 48 8B C8 48 85 C0
+PVIEWTOPROJECTIONMATRIX                            48 89 4C 24 ? 4C 8D 0D ? ? ? ? 48 8B 0D
+PVPHYS2WORLD                                       4C 8B 25 ? ? ? ? 24
+PWEAPONC4                                          48 8B 15 ? ? ? ? 48 8B 5C 24 ? FF C0 89 05 ? ? ? ? 48 8B C6 48 89 34 EA 80 BE
+PWINDOWHEIGHT                                      8B 05 ? ? ? ? 89 03
+PWINDOWWIDTH                                       8B 05 ? ? ? ? 89 07
+PWORLDTOPROJECTIONMATRIX                           48 8D 0D ? ? ? ? 48 C1 E0 06
+QUEUEPOSTDATAUPDATES                               48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 80 B9 DA 0B 00 00 00 49 8B D8 8B FA 48 8B F1 74 61
+REGENERATEWEAPONSKIN                               40 55 53 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 44 0F B6 FA 48 8B D9 BA ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ?
+REGENERATEWEAPONSKIN_V2                            40 55 53 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 44 0F B6 FA 48 8B D9 BA ? ? ? ? 48 8D 0D ? ? ? ? E8
+REGENERATEWEAPONSKINS                              48 83 EC ? E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 10
+REGISTERMODULEANDBUILTINS                          48 89 54 24 10 53 56 57 41 55 41 56 41 57 48 83 EC 48 45 33 ED 49 63 C0 33 FF 44 89 AC 24 90 00
+REGISTERNETMESSAGEHANDLERABSTRACT                  48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 50 4C 8B B4 24 90 00 00 00 41 8B D9
+REMOVELEGS                                         40 55 53 56 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? F2 0F 10 42
+REMOVEPLAYERITEM                                   48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 48 8B DA 48 8B F9 E8
+RENDERDECALS                                       44 88 4C 24 ? 48 89 54 24 ? 55 53 57
+RENDERVIEWLAYER_DISPATCH                           48 8B C4 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 B8 FE FF FF 48 81 EC 08 02 00
+REPEATEDPTRFIELD_ADDALLOCATEDFORPARSE              48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01
+REPLYCONNECTION                                    48 8B C4 55 41 55 41 56
+REPORTHIT                                          E8 ? ? ? ? 48 8B AC 24 D8 00 00 00 48 81 C4
+RUNCOMMAND_CONTEXT                                 48 8B C4 48 81 EC C8 00 00 00 48 89 58 10 48 89 68 18 48 8B EA 48 89 70 20 48 8B F1 48 89 78 F8
+RUNFRAME                                           48 89 5C 24 10 48 89 6C 24 18 56 57 41 54 41 56 41 57 48 81 EC 80 00 00 00 45 33 F6 48 8B F1
+RUNPREDICTION                                      40 55 41 56 48 83 EC ? 80 B9
+RUNSCRIPT                                          48 89 5C 24 10 4C 89 4C 24 20 4C 89 44 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 80 48
+SCREENTRANSFORM                                    48 89 74 24 ? 57 48 83 EC ? 48 83 3D ? ? ? ? ? 48 8B FA
+SDL_EVENTHANDLER                                   53 48 81 EC ? ? ? ? 8B 02 48 8B DA 2D 00 04 00 00
+SENDCHATMESSAGE                                    E8 ? ? ? ? 49 8B 4E 20 BA ? ? ? ?
+SENDNETMESSAGE                                     48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 F8 73 00 00 4C 8B F2
+SENDSNAPSHOT                                       48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 56 41 57 48 8D 6C 24 98 48 81 EC 68 01 00 00 48 8D 05 ? ? ? ? 48 C7 45
+SERIALIZETOPROTOBUFITEM                            40 55 56 48 83 EC ? 48 8B 41 ? 48 8B F2
+SERIALIZEUSERCMD                                   40 55 56 41 57 48 83 EC 60 8B 4A 20 45 33 FF 44 8B 42 30
+SETABSORIGIN_PAWN                                  48 89 5C 24 ? 57 48 83 EC ? ? ? ? 48 8B FA 48 8B D9 FF 90 ? ? ? ? 84 C0 0F 85
+SETATTRIBUTE                                       48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 66 0F 6E CA 49 8B F0 66 0F 70 C9 00 8B EA 48 8B F9 45 33 C9 48 8B C1
+SETBODYGROUP                                       E8 ? ? ? ? EB 0C 48 8B CF
+SETBODYGROUP_INV                                   85 D2 0F 88 ? ? ? ? 53 55
+SETCOLLISIONBOUNDS                                 48 83 EC ? F2 0F 10 02 8B 42 08
+SETDYNAMICATTRIBUTEVALUE                           48 89 6C 24 ? 57 41 56 41 57 48 81 EC ? ? ? ? 48 8B FA C7 44 24 ? ? ? ? ? 4D 8B F8
+SETDYNAMICATTRIBUTEVALUE_RAW                       48 89 6C 24 ? 57 41 56 41 57 48 81 EC ? ? ? ? 48 8B FA C7 44 24
+SETENTITYNAME                                      48 89 5C 24 10 57 48 83 EC 20 48 8B D9 4C 8B C2
+SETGRAVITYSCALE                                    48 89 5C 24 ? 57 48 83 EC ? F3 0F 10 81 ? ? ? ? 48 8B F9 0F 29 74 24 ? 0F 28 F1 0F 2E C6 7A ? 74
+SETGROUNDENTITY                                    48 89 5C 24 ? 55 56 57 41 55 41 57 48 83 EC ? 44 8B 89
+SETITEMITEMIDFUNCTION                              CF 48 8B D0 48 8B 5C 24 ? 48 83 C4 ? 5F E9 ? ? ? ?
+SETLOCALPLAYERREADY                                40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF
+SETMATERIALGROUP                                   48 83 EC 38 48 8B 05 3D 9D 01 02 48 85 C0 0F 85 D6 0A 00 00 48 89 5C 24 40
+SETMATERIALSHADERTYPE                              48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 54 41 56 41 57 48 81 EC ? ? ? ? 4C 63 32
+SETMESHGROUPMASK                                   48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 99
+SETMESHGROUPMASK                                   48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 99 ? ? ? ? 48 8B 71
+SETMODEL                                           40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24
+SETMODEL                                           40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 50 ? 48 8B 54 24 ? 48 8B CB E8 ? ? ? ? 48 83 C4 ? 5B C3
+SETMOVETYPE                                        48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 41 0F B6 F0
+SETORADDATTRIBUTEVALUEBYNAME                       40 53 55 41 56 48 81 EC 90 00 00 00
+SETPAWN                                            44 88 4C 24 ? 53 57 41 54 41 56 41 57 48 83 EC
+SETPLAYERREADY                                     40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF 15 ? ? ? ? 85 C0 75 14 BA
+SETSIGNONSTATE                                     40 55 53 41 55 41 56 41 57 48 8D 6C 24 C9 48 81 EC E0 00 00 00 45 8B E8 8B DA 4C 8B F9 45 33 F6
+SETSTRING                                          48 83 EC 38 8B 02 48 83 C1 58 89 44 24 20 41 B1 1A
+SETTRACEINIT                                       E8 ? ? ? ? F2 0F 10 ? 4C 8D ?
+SETTYPEKV3                                         40 53 48 83 EC ? 80 FA
+SETUPCMD                                           48 83 EC 28 E8 ? ? ? ? 8B 80
+SETUPMAPINFO                                       48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 48 81 EC ? ? ? ? 0F 29 70 ? 48 8B EA 0F 29 78 ? 45 33 C0
+SETUPMOVE                                          48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 56 48 83 EC ? 48 8B EA 4C 8B F1 E8 ? ? ? ? 48 8D 15
+SETUPMOVEMENTMOVES                                 48 8B ? E8 ? ? ? ? 48 8B 5C 24 ? 48 8B 6C 24 ? 48 83 C4 30
+SETVIEWANGLE                                       85 D2 75 3D 48 63 81 ? ? ? ?
+SETVIEWANGLES                                      85 D2 75 ? 48 63 81
+SHAREDRANDOMFLOAT                                  4C 8B DC 49 89 5B 08 49 89 73 10 57 48 81 EC 00 01 00 00 8B 05 ? ? ? ? 48 8D 54 24 40
+SHOULDSHOWHUDELEMENTS                              48 83 EC ? BA ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 48 85 C0 75 ? 48 8B 05 ? ? ? ? 48 8B 40 ? ? ? 00 74 ? BA
+SHOULDUPDATESEQUENCES                              48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 49 8B 40 48
+SHOWFAIRPLAYGUIDELINESFORCOOLDOWN                  8B 05 ? ? ? ? 32 D2
+SHOWMESSAGEBOX                                     44 88 4C 24 ? 53 41 56
+SHUTDOWN                                           48 8B C4 48 81 EC ? ? ? ? 8B 0D
+SOCREATED                                          48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B FA 48 8B F1
+SOMETIMINGFROMPAWN                                 48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 49 63 D8 48 8B F1
+SOMEUTLSYMBOLFUNC                                  48 89 74 24 18 57 48 83 EC 20 48 63 F2 48 8B F9 3B 71 30
+SPECTATORINPUT                                     48 89 5C 24 10 55 56 57 41 56 41 57 48 8B EC 48 83 EC 60 48 8B 01 41 8B F8 48 8B DA 48 8B F1 FF
+SPREADSEEDGEN                                      48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10 0A 48 8D 8C 24 10 01 00 00 41 8B D8 48 8B FA E8
+STARTDEFUSE                                        40 55 53 41 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F2 48 8B D9 BA FF FF FF FF 48 8D 0D
+STARTHIERARCHICALATTACHMENT                        48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 30 48 8B F9 8B
+STARTSOUNDEVENT                                    40 53 55 56 48 83 EC 20 83 B9 ?? ?? ?? ?? 00 49 8B D8 48 8B F2 48 8B E9 74 ?? C7 02 00 00 00 00
+STARTTOUCH                                         40 57 41 56 48 83 EC ? 48 8B 01
+SUBMITCOMMENDATION                                 48 89 74 24 ? 55 57 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B CA
+SUBMITPLAYERREPORT                                 48 89 5C 24 ? 56 48 83 EC ? 48 8B CA
+SWITCHTEAM                                         40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA
+TAKEDAMAGEOLD                                      40 55 53 56 57 41 54 48 8D 6C 24 C0 48 81 EC 40 01 00 00 4D 8B E0 48 8B FA 48 8B F1 E8
+TERMINATEROUND                                     48 8B C4 4C 89 48 20 48 89 48 08 55 41 54 41 56 41 57 48 8D 68 D8 48 81 EC 08 01 00 00 4C 8D B1
+TESTSURFACES                                       40 53 57 41 56 48 83 EC 50 8B
+THINK                                              40 55 53 41 55 41 57 48 8D 6C 24 C1 48 81 EC A8 00 00 00 80 79 48 00 4C 8B F9 4C 8B 2D
+THINKRETURN                                        BA 04 00 00 00 FF 15 ? ? ? ? 84 C0 0F 84
+THIRDPERSONRESET                                   48 8B 40 08 44 38 ? 75 10 44 88 ? 01
+TOKENIZE                                           48 89 6C 24 20 4C 89 44 24 18 56 57 41 54 41 56 41 57 48 83 EC 70 48 8B F2 49 8B E8 8B 51 08 4C
+TONEMAPUPDATE                                      40 53 48 83 EC ? 48 8B D9 0F 29 74 24
+TRACECREATE                                        48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02 4D 8D 71 08 F2 0F 11 81 F8 1C 00 00
+TRACEGETINFO                                       48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24
+TRACEHANDLEBULLETPEN                               48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55 57 41 57
+TRACEINITDATA                                      48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D 79 ? 33 F6 C7 47
+TRACEINITFILTER                                    48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24
+TRACEINITINFO                                      40 55 41 55 41 57 48 83 EC 30
+TRACEPLAYERBBOX                                    48 89 5C 24 ? 55 57 41 54 41 55 41 56
+TRACESHAPE                                         48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 56 41 57 48 8D AC 24 ? ? ? ? B8
+TRANSFORMSCALE3DVMT                                48 8D 0D ? ? ? ? F3 0F 10 4B ? F3 0F 10 43
+TRANSFORMTRANSLATE3DVMT                            00 00 80 00 48 8D 05 ? ? ? ? 48 C7 42 ? 00
+UNKNOWNPARTICLEFUNCTION                            40 56 48 83 EC ? 41 8B F0
+UNLOCKINVENTORY                                    48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B E9 48 8B 0D ? ? ? ? ? ? ? FF 50
+UNTRUSTEDFLAGSETTER                                74 26 C6 05 ? ? ? ? 01 33 C0 83 F8 01
+UPDATE                                             48 8B C4 89 50 ? 48 89 48 ? 55 53 57
+UPDATEGLOBALVARS                                   48 8B 0D ? ? ? ? 4C 8D 05 ? ? ? ? 48 85 D2
+UPDATELIGHTOBJECT                                  48 89 54 24 ? 55 57 41 56 48 83 EC
+UPDATEONREMOVE                                     48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ? ? ? ? 01 48 8B 49
+UPDATEPARAMETER                                    48 89 7C 24 ? 41 56 48 83 EC ? 8B 81
+UPDATEPOSTPROCESSING                               48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? ? ? 00 48 8B DA 48 8B F9 0F 84 ? ? ? ? 48 8D 15
+UPDATESKYBOX                                       48 89 5C 24 ? 57 48 83 EC ? 48 8B F9 E8 ? ? ? ? 48 8B 47
+UPDATESUBCLASS                                     4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04
+UPDATEACCURACYPENALTY                              40 57 41 56 48 83 EC ? 48 8B F9 E8    ; 14169=0x1807E9760 vtable idx 412 (off 0xCE0). atualiza m_fAccuracyPenalty (a1[1532])
+UPDATETURNINGINACCURACY                            E8 ? ? ? ? F3 0F 10 87 ? ? ? ? 44 0F 2F C8
+UTIL_CLIENTPRINTALL                                48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 8B E9 49 8B D9
+UTIL_CREATEENTITYBYNAME                            48 83 EC ? C6 44 24 ? ? 4C 8B C1
+UTIL_REMOVE                                        48 85 C9 74 ? 48 8B D1 48 8B 0D ? ? ? ?
+UTIL_SAYTEXT2FILTER                                48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 45 0F B6 F0
+UTIL_SAYTEXTFILTER                                 48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 49 8B F8
+UTLBUFFER                                          48 89 5C 24 ? 57 48 83 EC ? 8B 41 ? 8D 7A
+VALIDATEDIRECTCHALLENGECODE                        40 53 41 56 48 83 EC ? 4D 8B F0
+VERIFYSCHEMABINDINGCONSISTENCY                     88 54 24 10 55 53 57 41 54 41 55 48 8B EC 48 81 EC 80 00 00 00 65 48 8B 04 25 58 00 00 00
+WEAPONSERVICES_EQUIPWEAPON                         48 89 5C 24 ? 57 48 83 EC ? 48 83 79 ? ? 48 8B FA 48 8B D9 75 ? E8 ? ? ? ? 48 8B 53
+WRITESUBTICKFROMENTRY                              48 89 5C 24 ? 55 57 41 56 48 8D 6C 24 ? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02
+WRITEUPDATEMESSAGEATTICK                           44 89 4C 24 20 44 89 44 24 18 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 57 48 8D 6C 24 F0

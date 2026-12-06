@@ -1,0 +1,37 @@
+{
+    "version": 1,
+    "id": "user.volumetric_nebula",
+    "name": "Volumetric Nebula",
+    "author": "lony",
+    "license": "MIT",
+    "parameters": [
+        {
+            "id": "light_power",
+            "label": "Light Intensity",
+            "min": 50.0,
+            "max": 400.0,
+            "default": 200.0
+        },
+        {
+            "id": "nebula_density",
+            "label": "Density Scale",
+            "min": 0.2,
+            "max": 3.0,
+            "default": 1.0
+        },
+        {
+            "id": "star_brightness",
+            "label": "Embedded Stars",
+            "min": 0.0,
+            "max": 3.0,
+            "default": 1.2
+        },
+        {
+            "id": "scatter_boost",
+            "label": "Scattering Boost",
+            "min": 0.2,
+            "max": 2.5,
+            "default": 1.0
+        }
+    ]
+}

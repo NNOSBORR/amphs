@@ -1,0 +1,363 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 21
+    m_BoundingBoxMin = [ -160.0, -160.0, -64.0 ]
+    m_BoundingBoxMax = [ 160.0, 160.0, 400.0 ]
+    m_Emitters = [ {
+        _class = "C_OP_InstantaneousEmitter"
+        m_nParticlesToEmit = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 1
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 7.0
+        }
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_CreateWithinSphereTransform"
+        m_TransformInput = {
+            m_nControlPoint = 0
+        }
+        m_fRadiusMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 2.0
+        }
+        m_fRadiusMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 7.0
+        }
+        m_vecDistanceBias = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 1.0, 1.0, 1.0 ]
+        }
+        m_fSpeedMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 80.0
+        }
+        m_fSpeedMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 130.0
+        }
+        m_LocalCoordinateSystemSpeedMin = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 40.0 ]
+        }
+        m_LocalCoordinateSystemSpeedMax = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 95.0 ]
+        }
+    }, {
+        _class = "C_INIT_PositionOffset"
+        m_OffsetMin = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 30.0 ]
+        }
+        m_OffsetMax = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 44.0 ]
+        }
+    }, {
+        _class = "C_INIT_ScaleVelocity"
+        m_vecScale = {
+            m_nType = "PVEC_TYPE_FLOAT_COMPONENTS"
+            m_FloatComponentX = {
+                m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+                m_nControlPoint = 3
+                m_nVectorComponent = 1
+                m_nMapType = "PF_MAP_TYPE_MULT"
+                m_flMultFactor = 1.0
+            }
+            m_FloatComponentY = {
+                m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+                m_nControlPoint = 3
+                m_nVectorComponent = 1
+                m_nMapType = "PF_MAP_TYPE_MULT"
+                m_flMultFactor = 1.0
+            }
+            m_FloatComponentZ = {
+                m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+                m_nControlPoint = 3
+                m_nVectorComponent = 1
+                m_nMapType = "PF_MAP_TYPE_MULT"
+                m_flMultFactor = 1.0
+            }
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = 0.62
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 3
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.08
+        }
+        m_nSetMethod = "PARTICLE_SET_ADD_TO_INITIAL_VALUE"
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 5.6
+            m_flRandomMax = 7.0
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 7
+        m_InputValue = {
+            m_nType = "PF_TYPE_RANDOM_UNIFORM"
+            m_flRandomMin = 0.85
+            m_flRandomMax = 1.0
+        }
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_BasicMovement"
+        m_Gravity = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 8.0 ]
+        }
+        m_fDrag = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.075
+        }
+    }, {
+        _class = "C_OP_MovementRotateParticleAroundAxis"
+        m_vecRotAxis = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 1.0 ]
+        }
+        m_flRotRate = {
+            m_nType = "PF_TYPE_COLLECTION_AGE"
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 0.25
+            m_flInput1 = 0.6
+            m_flOutput0 = 230.0
+            m_flOutput1 = 30.0
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        m_TransformInput = {
+            m_nControlPoint = 0
+        }
+    }, {
+        _class = "C_OP_OscillateVector"
+        m_nField = 0
+        m_RateMin = [ -14.0, -14.0, -20.0 ]
+        m_RateMax = [ 14.0, 14.0, 20.0 ]
+        m_FrequencyMin = [ 0.8, 0.8, 0.9 ]
+        m_FrequencyMax = [ 1.6, 1.6, 1.8 ]
+        m_bProportional = false
+    }, {
+        _class = "C_OP_SetFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_PARTICLE_AGE_NORMALIZED"
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 0.0
+            m_flInput1 = 0.3
+            m_flOutput0 = 0.25
+            m_flOutput1 = 1.0
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        m_nOutputField = 3
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+    }, {
+        _class = "C_OP_DistanceToTransform"
+        m_nFieldOutput = 3
+        m_flInputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 60.0
+        }
+        m_flInputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 500.0
+        }
+        m_flOutputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.6
+        }
+        m_flOutputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_TransformStart = {
+            m_nControlPoint = 4
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_CURRENT_VALUE"
+        m_vecComponentScale = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 1.0, 1.0, 1.0 ]
+        }
+    }, {
+        _class = "C_OP_DistanceToTransform"
+        m_nFieldOutput = 3
+        m_flInputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 600.0
+        }
+        m_flInputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 2600.0
+        }
+        m_flOutputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flOutputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 2.4
+        }
+        m_TransformStart = {
+            m_nControlPoint = 4
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_CURRENT_VALUE"
+        m_vecComponentScale = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 1.0, 1.0, 1.0 ]
+        }
+    }, {
+        _class = "C_OP_DistanceToTransform"
+        m_nFieldOutput = 3
+        m_flInputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 34.0
+        }
+        m_flInputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 90.0
+        }
+        m_flOutputMin = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.9
+        }
+        m_flOutputMax = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_TransformStart = {
+            m_nControlPoint = 4
+        }
+        m_nSetMethod = "PARTICLE_SET_SCALE_CURRENT_VALUE"
+        m_vecComponentScale = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 1.0, 1.0, 1.0 ]
+        }
+    }, {
+        _class = "C_OP_SetFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_PARTICLE_AGE_NORMALIZED"
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 0.0
+            m_flInput1 = 0.12
+            m_flOutput0 = 0.0
+            m_flOutput1 = 1.0
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        m_nOutputField = 7
+        m_nSetMethod = "PARTICLE_SET_SCALE_INITIAL_VALUE"
+    }, {
+        _class = "C_OP_SetFloat"
+        m_InputValue = {
+            m_nType = "PF_TYPE_PARTICLE_AGE_NORMALIZED"
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_flInput0 = 0.86
+            m_flInput1 = 1.0
+            m_flOutput0 = 1.0
+            m_flOutput1 = 0.0
+            m_nInputMode = "PF_INPUT_MODE_CLAMPED"
+        }
+        m_nOutputField = 7
+        m_nSetMethod = "PARTICLE_SET_SCALE_CURRENT_VALUE"
+    }, {
+        _class = "C_OP_RemapCPtoVector"
+        m_nCPInput = 1
+        m_nFieldOutput = 6
+        m_vInputMax = [ 255.0, 255.0, 255.0 ]
+        m_vOutputMax = [ 1.0, 1.0, 1.0 ]
+    }, {
+        _class = "C_OP_Decay"
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/particle_glow_05.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.4
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 2.6
+        }
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.32
+        }
+    }, {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particles/amphs_killfx_spirit/spirit_soul.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.7
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+        m_flAnimationRate = 10.0
+        m_bAnimateInFPS = true
+        m_bBlendFramesSeq0 = true
+    } ]
+    m_Children = [ {
+        m_ChildRef = resource:"particles/embedded/killfx_spirit_harvest_burst_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_spirit_harvest_mist_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_spirit_harvest_rise_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_spirit_harvest_wisps_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_spirit_harvest_motes_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_spirit_harvest_flight_v1.vpcf"
+    } ]
+}

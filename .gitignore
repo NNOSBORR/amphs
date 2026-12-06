@@ -1,0 +1,41 @@
+# === Build / cache (regeneravel via build.bat) ===
+build-clangcl/
+build-clangcl-*/
+vcpkg_installed/
+out_mvtest/
+injector/build/
+injector/build-dev/
+**/CMakeFiles/
+**/CMakeCache.txt
+*.obj
+*.ilk
+*.exp
+*.lib
+.vs/
+
+# === Binarios compilados (saem do build, nao versionar) ===
+*.exe
+*.dll
+*.pdb
+*.enc
+# saidas de teste / tools
+**/movement_test_out/
+cs2/amphs/tools/skyrender/bin/
+
+# === Bot amphestamine (projeto a parte: segredos, deps, runtime) ===
+cs2/bin/repos/amphestamine/.env
+cs2/bin/repos/amphestamine/node_modules/
+cs2/bin/repos/amphestamine/data/
+cs2/bin/repos/amphestamine/backups/
+
+# === Logs / backups / lixo ===
+*.log
+*.bak
+*.tmp
+imgui.ini
+
+# === Segredos (qualquer um que apareca) ===
+.env
+*.pem
+*.key
+secrets.*

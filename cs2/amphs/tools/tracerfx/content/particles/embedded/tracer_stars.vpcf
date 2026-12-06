@@ -1,0 +1,140 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 8
+    m_flConstantLifespan = 0.0
+    m_Emitters = [ {
+        _class = "C_OP_InstantaneousEmitter"
+        m_nParticlesToEmit = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 8.0
+        }
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 3.0
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nMapType = "PF_MAP_TYPE_REMAP"
+            m_nControlPoint = 3
+            m_nVectorComponent = 0
+            m_flInput0 = 0.25
+            m_flInput1 = 10.0
+            m_flOutput0 = 0.25
+            m_flOutput1 = 10.0
+        }
+    }, {
+        _class = "C_INIT_CreateSequentialPathV2"
+        m_flNumToAssign = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 8.0
+        }
+        m_PathParams = {
+            m_nEndControlPointNumber = 1
+        }
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_FadeOutSimple"
+        m_flFadeOutTime = 0.6
+    }, {
+        _class = "C_OP_FadeInSimple"
+        m_flFadeInTime = 0.1
+    }, {
+        _class = "C_OP_RemapCPtoVector"
+        m_nCPInput = 2
+        m_nFieldOutput = 6
+        m_vInputMax = [ 255.0, 255.0, 255.0 ]
+        m_vOutputMax = [ 1.0, 1.0, 1.0 ]
+    }, {
+        _class = "C_OP_OscillateVector"
+        m_RateMin = [ -1.0, -1.0, -1.0 ]
+        m_RateMax = [ 1.0, 1.0, 1.0 ]
+        m_FrequencyMin = [ 4, 4, 4 ]
+        m_FrequencyMax = [ 6, 6, 6 ]
+    }, {
+        _class = "C_OP_Decay"
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderRopes"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/beam_hotwhite.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_nMinTesselation = 4
+        m_nMaxTesselation = 8
+        m_flTextureVWorldSize = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 40.0
+        }
+        m_flTextureVScrollRate = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = -120.0
+        }
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 4.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.5
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 4
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 0.18
+        }
+        m_bDisableZBuffering = true
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.8
+        }
+    }, {
+        _class = "C_OP_RenderRopes"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/beam_energy_01.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_nMinTesselation = 4
+        m_nMaxTesselation = 8
+        m_flTextureVWorldSize = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 60.0
+        }
+        m_flTextureVScrollRate = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = -120.0
+        }
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 5.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.2
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 4
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 0.9
+        }
+        m_bOnlyRenderInEffectsBloomPass = true
+        m_bDisableZBuffering = true
+    } ]
+    m_Children = [ {
+        m_ChildRef = resource:"particles/embedded/tracer_stars_c0.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/tracer_stars_c1.vpcf"
+    } ]
+}

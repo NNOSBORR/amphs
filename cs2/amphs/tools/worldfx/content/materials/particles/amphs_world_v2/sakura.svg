@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><defs><linearGradient id="petal" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff7fc"/><stop offset=".6" stop-color="#f9bed4"/><stop offset="1" stop-color="#e78aad"/></linearGradient></defs>
+    <path d="M49 116 C34 86 24 55 38 29 C46 13 59 9 68 13 L72 20 L79 16 C95 28 98 47 90 66 C81 88 62 103 49 116Z" fill="url(#petal)"/>
+    <path d="M50 110 C58 77 77 51 74 26" fill="none" stroke="#fff9fc" stroke-opacity=".48" stroke-width="1.5"/>
+    <path d="M50 110 Q48 76 40 51 Q50 67 58 75" fill="#f29fbd" fill-opacity=".25"/></svg>

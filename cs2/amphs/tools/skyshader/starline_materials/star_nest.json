@@ -1,0 +1,37 @@
+{
+    "version": 1,
+    "id": "user.star_nest",
+    "name": "Star Nest",
+    "author": "lony",
+    "license": "MIT",
+    "parameters": [
+        {
+            "id": "flight_speed",
+            "label": "Flight Speed",
+            "min": 0.0,
+            "max": 3.0,
+            "default": 1.0
+        },
+        {
+            "id": "brightness_mult",
+            "label": "Nebula Brightness",
+            "min": 0.2,
+            "max": 4.0,
+            "default": 1.2
+        },
+        {
+            "id": "formuparam",
+            "label": "Fractal Shape",
+            "min": 0.45,
+            "max": 0.6,
+            "default": 0.53
+        },
+        {
+            "id": "saturation",
+            "label": "Color Saturation",
+            "min": 0.0,
+            "max": 1.5,
+            "default": 0.85
+        }
+    ]
+}

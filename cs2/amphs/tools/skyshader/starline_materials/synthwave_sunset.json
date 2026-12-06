@@ -1,0 +1,37 @@
+{
+    "version": 1,
+    "id": "user.synthwave_sunset",
+    "name": "Synthwave Sunset",
+    "author": "lony",
+    "license": "MIT",
+    "parameters": [
+        {
+            "id": "flight_speed",
+            "label": "Flight Speed",
+            "min": 0.0,
+            "max": 25.0,
+            "default": 10.0
+        },
+        {
+            "id": "sun_size",
+            "label": "Sun Size",
+            "min": 0.05,
+            "max": 0.5,
+            "default": 0.2
+        },
+        {
+            "id": "wire_glow",
+            "label": "Grid Glow",
+            "min": 0.2,
+            "max": 4.0,
+            "default": 1.5
+        },
+        {
+            "id": "haze_intensity",
+            "label": "Horizon Haze",
+            "min": 0.2,
+            "max": 3.0,
+            "default": 1.0
+        }
+    ]
+}

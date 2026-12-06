@@ -1,0 +1,228 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf63:version{a6e6a69e-52d3-4527-8b9c-ff3bb91aca3e} -->
+{
+    _class = "CParticleSystemDefinition"
+    m_nBehaviorVersion = 12
+    m_nMaxParticles = 1
+    m_BoundingBoxMin = [ -620.0, -620.0, -64.0 ]
+    m_BoundingBoxMax = [ 620.0, 620.0, 1550.0 ]
+    m_Emitters = [ {
+        _class = "C_OP_InstantaneousEmitter"
+        m_nParticlesToEmit = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+    } ]
+    m_Initializers = [ {
+        _class = "C_INIT_CreateWithinBox"
+        m_vecMin = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ -120.0, 520.0, 560.0 ]
+        }
+        m_vecMax = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ -120.0, 520.0, 560.0 ]
+        }
+        m_nControlPointNumber = 6
+        m_bLocalSpace = true
+    }, {
+        _class = "C_INIT_VelocityRandom"
+        m_LocalCoordinateSystemSpeedMin = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 160.0, -693.3333333333334, -746.6666666666666 ]
+        }
+        m_LocalCoordinateSystemSpeedMax = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 160.0, -693.3333333333334, -746.6666666666666 ]
+        }
+        m_nControlPointNumber = 6
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 1
+        m_InputValue = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.75
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 3
+        m_InputValue = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 26.0
+        }
+    }, {
+        _class = "C_INIT_InitFloat"
+        m_nOutputField = 10
+        m_InputValue = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.16
+        }
+    } ]
+    m_Operators = [ {
+        _class = "C_OP_BasicMovement"
+        m_Gravity = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 0.0 ]
+        }
+        m_fDrag = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+    }, {
+        _class = "C_OP_FadeInSimple"
+        m_flFadeInTime = 0.08
+    }, {
+        _class = "C_OP_OscillateScalar"
+        m_nField = 7
+        m_RateMin = -8.0
+        m_RateMax = 8.0
+        m_FrequencyMin = 9.0
+        m_FrequencyMax = 16.0
+    }, {
+        _class = "C_OP_RemapCPtoVector"
+        m_nCPInput = 1
+        m_nFieldOutput = 6
+        m_vInputMax = [ 255.0, 255.0, 255.0 ]
+        m_vOutputMax = [ 1.0, 1.0, 1.0 ]
+    }, {
+        _class = "C_OP_Decay"
+    } ]
+    m_Renderers = [ {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/particle_glow_05.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 2.5
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 4.2
+        }
+        m_flAlphaScale = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.55
+        }
+    }, {
+        _class = "C_OP_RenderTrails"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particle/particle_glow_05.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 4.0
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.5
+        }
+        m_flMaxLength = 260.0
+        m_flLengthFadeInTime = 0.05
+        m_flRadiusTaper = 0.2
+    }, {
+        _class = "C_OP_RenderSprites"
+        m_vecTexturesInput = [ {
+            m_hTexture = resource:"materials/particles/amphs_killfx_inferno/inferno_meteor_core.vtex"
+        } ]
+        m_nOutputBlendMode = "PARTICLE_OUTPUT_BLEND_MODE_ADD"
+        m_flSelfIllumAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 1.0
+        }
+        m_flDiffuseAmount = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 0.0
+        }
+        m_flOverbrightFactor = {
+            m_nType = "PF_TYPE_LITERAL"
+            m_flLiteralValue = 4.0
+        }
+        m_flRadiusScale = {
+            m_nType = "PF_TYPE_CONTROL_POINT_COMPONENT"
+            m_nControlPoint = 2
+            m_nVectorComponent = 0
+            m_nMapType = "PF_MAP_TYPE_MULT"
+            m_flMultFactor = 1.0
+        }
+    } ]
+    m_Children = [ {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_mark_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_trail_fire_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_trail_smoke_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_trail_sparks_v1.vpcf"
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_flash_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_fireball_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_column_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_debris_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_sparks_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_shock_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_dust_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_warp_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_crater_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_embers_v1.vpcf"
+        m_flDelay = 0.75
+    }, {
+        m_ChildRef = resource:"particles/embedded/killfx_inferno_meteor_smoke_v1.vpcf"
+        m_flDelay = 0.75
+    } ]
+    m_PreEmissionOperators = [ {
+        _class = "C_OP_SetSingleControlPointPosition"
+        m_nCP1 = 6
+        m_vecCP1Pos = {
+            m_nType = "PVEC_TYPE_LITERAL"
+            m_vLiteralValue = [ 0.0, 0.0, 0.0 ]
+        }
+    }, {
+        _class = "C_OP_SetCPOrientationToPointAtCP"
+        m_nInputCP = 4
+        m_nOutputCP = 6
+        m_b2DOrientation = true
+        m_bAvoidSingularity = true
+    } ]
+}
